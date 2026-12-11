@@ -1,12 +1,12 @@
 window.DASH = {
- "built": "2026-12-11 13:48",
+ "built": "2026-12-11 15:41",
  "private": false,
  "course": {
   "name": "CSC 3453 001 — Operating Systems",
   "term": "Winter 26-27",
   "meets": "MWF 2:00–3:15 PM · IESB 216",
   "canvas": "https://canvas.latech.edu/courses/33873",
-  "office": "NETH 247 · MW 1–4, TR 1–3"
+  "office": "NETH 247 · MW 11–12:30, TR 10–1:30"
  },
  "links": [
   {
@@ -347,7 +347,7 @@ window.DASH = {
     "name": "Reading Check 05 (Fri 12/11)",
     "url": "https://canvas.latech.edu/courses/33873/assignments/340082",
     "published": true,
-    "due": "2026-12-11T14:07",
+    "due": "2026-12-11T15:30",
     "questions": 5,
     "opens": "2026-12-11T14:00",
     "minutes": 7
