@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CSC 3453 · Instructor Dashboard</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="title" id="course-name">CSC 3453</div>
+    <div class="sub" id="course-sub"></div>
+  </div>
+  <div class="top-actions">
+    <button id="today-btn" class="chip">Today</button>
+    <span id="private-badge" class="badge warn" hidden>Private build · answer keys shown</span>
+    <button id="menu-btn" class="chip only-narrow" aria-label="Show day list">Days</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Class days">
+    <div class="progress"><div class="bar" id="progress-bar"></div></div>
+    <div class="progress-label" id="progress-label"></div>
+    <ol id="day-list"></ol>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <div class="day-head">
+      <button class="nav-btn" id="prev-btn" aria-label="Previous day">&larr;</button>
+      <div>
+        <div class="eyebrow" id="day-eyebrow"></div>
+        <h1 id="day-title"></h1>
+        <div class="tags" id="day-tags"></div>
+      </div>
+      <button class="nav-btn" id="next-btn" aria-label="Next day">&rarr;</button>
+    </div>
+    <div class="grid" id="day-body"></div>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Course information"></aside>
+</div>
+
+<footer class="foot" id="foot"></footer>
+
+<script src="data/course.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

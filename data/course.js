@@ -1,0 +1,1439 @@
+window.DASH = {
+ "built": "2026-12-11 13:48",
+ "private": false,
+ "course": {
+  "name": "CSC 3453 001 — Operating Systems",
+  "term": "Winter 26-27",
+  "meets": "MWF 2:00–3:15 PM · IESB 216",
+  "canvas": "https://canvas.latech.edu/courses/33873",
+  "office": "NETH 247 · MW 1–4, TR 1–3"
+ },
+ "links": [
+  {
+   "label": "Canvas course",
+   "url": "https://canvas.latech.edu/courses/33873"
+  },
+  {
+   "label": "Reading Schedule (Canvas)",
+   "url": "https://canvas.latech.edu/courses/33873/pages/reading-schedule"
+  },
+  {
+   "label": "Modules",
+   "url": "https://canvas.latech.edu/courses/33873/modules"
+  },
+  {
+   "label": "Gradebook",
+   "url": "https://canvas.latech.edu/courses/33873/gradebook"
+  },
+  {
+   "label": "Course notes (source site)",
+   "url": "https://nmorgan505.github.io/CSC345/"
+  }
+ ],
+ "grading": [
+  {
+   "name": "Attendance",
+   "weight": 5.0
+  },
+  {
+   "name": "Homework",
+   "weight": 5.0
+  },
+  {
+   "name": "Lab Reports",
+   "weight": 5.0
+  },
+  {
+   "name": "Reading Checks",
+   "weight": 10.0
+  },
+  {
+   "name": "Project",
+   "weight": 15.0
+  },
+  {
+   "name": "Midterm",
+   "weight": 25.0
+  },
+  {
+   "name": "Final",
+   "weight": 35.0
+  }
+ ],
+ "format": [
+  "Before class: students read that day's Reading page on Canvas.",
+  "2:00: Reading Check (5 min; 7 min on Days 5 and 6).",
+  "About 10 min clearing up misses, then a hands-on lab.",
+  "Lab reports due 11:59 PM the day of the lab."
+ ],
+ "open_items": [
+  "Missed-reading-check policy (drop lowest N?) not decided.",
+  "Reading checks for Day 9 onward not created.",
+  "Lab handouts for Day 6 onward not written.",
+  "OS Security notes (Days 25–27) not written.",
+  "Exams are still 60% of the grade; revisit next quarter."
+ ],
+ "breaks": [
+  {
+   "after": 8,
+   "label": "Christmas break, Dec 21 &ndash; Jan 3"
+  },
+  {
+   "after": 14,
+   "label": "MLK Day, Mon Jan 18 (no class)"
+  },
+  {
+   "after": 22,
+   "label": "Mardi Gras, Feb 8 &ndash; 10 (no class)"
+  }
+ ],
+ "days": [
+  {
+   "n": 1,
+   "date": "Wed 12/2",
+   "iso": "2026-12-02",
+   "topic": "Operating System Overview",
+   "headline": "Housekeeping and course format",
+   "reading": {
+    "page": {
+     "title": "Reading 01 (Wed 12/2 - Fri 12/4): Operating System Overview",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-01-wed-12-slash-2-fri-12-slash-4-operating-system-overview",
+     "published": true
+    },
+    "minutes": 70,
+    "sections": [
+     "L01: Introduction",
+     "L01: OS Services and Evolution",
+     "L01: History of Operating Systems",
+     "L01: The Process",
+     "L01: The Memory Hierarchy",
+     "L01: OS Responsibilities",
+     "L01: Fault Tolerance",
+     "L01: Lesson 01 Review Questions"
+    ],
+    "focus": [
+     "Describe the three roles an OS plays (referee, magician, and glue) and give an example of each.",
+     "Explain the difference between multiprogramming and multiprocessing.",
+     "What is the difference between a program and a process?",
+     "What is the principle of locality, and why does it make the memory hierarchy (and cache memory) effective?"
+    ],
+    "inclass": "Introduction through History: short lecture on Wed 12/9.",
+    "review_only": true
+   },
+   "points": [
+    "Syllabus, grading weights, the read &rarr; check &rarr; apply format.",
+    "Bring a laptop every class; Linux through WSL (Mac: Multipass).",
+    "Two OS Comparison Project assigned (due Fri 2/26)."
+   ],
+   "timeline": [
+    [
+     "2:00",
+     "Housekeeping and syllabus"
+    ],
+    [
+     "2:40",
+     "Course format and WSL setup expectations"
+    ],
+    [
+     "3:05",
+     "Project overview"
+    ]
+   ],
+   "notes": [
+    "Lesson 01 was not lectured here; it was split across Days 4&ndash;6."
+   ],
+   "assigned": [
+    "Two OS Comparison Project"
+   ]
+  },
+  {
+   "n": 2,
+   "date": "Fri 12/4",
+   "iso": "2026-12-04",
+   "topic": "(Lesson 01 moved to Days 4&ndash;6)",
+   "headline": "(Instructor out sick)",
+   "points": [
+    "No lecture. Lesson 01 moved to Days 4&ndash;6."
+   ],
+   "notes": [
+    "Last day for Drop/Add."
+   ],
+   "assigned": []
+  },
+  {
+   "n": 3,
+   "date": "Mon 12/7",
+   "iso": "2026-12-07",
+   "topic": "The Process Model, PCB, and Process States",
+   "headline": "Processes, the PCB, and the five-state model (Lab 01 with a substitute)",
+   "reading": {
+    "page": {
+     "title": "Reading 03 (Mon 12/7): The Process Model, PCB, and Process States",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-03-mon-12-slash-7-the-process-model-pcb-and-process-states",
+     "published": true
+    },
+    "minutes": 25,
+    "sections": [
+     "L02: The Process Model",
+     "L02: The Process Control Block",
+     "L02: Process States"
+    ],
+    "focus": [
+     "Name the four memory sections of a process (text, data, heap, stack) and what each one holds.",
+     "What are the three general categories of information in a PCB? Give two examples of each.",
+     "Draw the five-state process model and label every transition with the event that causes it.",
+     "Why is there no transition directly from Blocked to Running?"
+    ],
+    "inclass": "<b>Lab 01:</b> set up Linux on your laptop with WSL, then watch real processes change state with <code>ps</code>. <b>Bring your laptop.</b>",
+    "review_only": false
+   },
+   "check": {
+    "name": "Reading Check 03 (Mon 12/7)",
+    "url": "https://canvas.latech.edu/courses/33873/assignments/340080",
+    "published": true,
+    "due": "2026-12-09T23:59",
+    "questions": 3,
+    "opens": "2026-12-07T14:00",
+    "minutes": 5
+   },
+   "lab_page": {
+    "title": "Lab 01 (Mon 12/7): Linux Setup with WSL and Process States",
+    "url": "https://canvas.latech.edu/courses/33873/pages/lab-01-mon-12-slash-7-linux-setup-with-wsl-and-process-states",
+    "published": true
+   },
+   "lab_assignment": {
+    "name": "Lab 01: Linux Setup and Process States",
+    "url": "https://canvas.latech.edu/courses/33873/assignments/340083",
+    "published": true,
+    "due": "2026-12-07T23:59"
+   },
+   "points": [
+    "Instructor out sick; students did Lab 01 on their own.",
+    "Reading Check 03 window was extended; 32 of 33 took it."
+   ],
+   "notes": [
+    "30 of 33 submitted Lab 01."
+   ],
+   "assigned": [],
+   "due": [
+    "Lab 01: Linux Setup and Process States"
+   ]
+  },
+  {
+   "n": 4,
+   "date": "Wed 12/9",
+   "iso": "2026-12-09",
+   "topic": "Suspension, the Process Image, and Process Creation",
+   "headline": "Lesson 01 core lecture, Lab 01 debrief, Lab 02",
+   "reading": {
+    "page": {
+     "title": "Reading 04 (Wed 12/9): Suspension, the Process Image, and Process Creation",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-04-wed-12-slash-9-suspension-the-process-image-and-process-creation",
+     "published": true
+    },
+    "minutes": 25,
+    "sections": [
+     "L02: Suspended Processes",
+     "L02: The Process Image and OS Tables",
+     "L02: Process Creation and Termination"
+    ],
+    "focus": [
+     "What is swapping, and why does it usually improve performance even though it is an I/O operation?",
+     "Explain the difference between Blocked/Suspend and Ready/Suspend. How does a process move from one to the other?",
+     "What is the difference between the PCB and the process image?",
+     "List the five steps the OS takes to create a new process."
+    ],
+    "inclass": "Short lecture on Lesson 01 (Introduction, OS Services and Evolution, History). Then <b>Lab 02:</b> find a process's PCB information in <code>/proc</code>; suspending and resuming a process (Part B) is finished at home.",
+    "review_only": false
+   },
+   "lab_page": {
+    "title": "Lab 02 (Wed 12/9): /proc and Suspended Processes",
+    "url": "https://canvas.latech.edu/courses/33873/pages/lab-02-wed-12-slash-9-slash-proc-and-suspended-processes",
+    "published": true
+   },
+   "lab_assignment": {
+    "name": "Lab 02: /proc and Suspended Processes",
+    "url": "https://canvas.latech.edu/courses/33873/assignments/340084",
+    "published": true,
+    "due": "2026-12-09T23:59"
+   },
+   "activity": {
+    "name": "Lab 02: /proc and Suspended Processes",
+    "handout": true,
+    "summary": "Map /proc/&lt;pid&gt;/status fields to PCB categories; suspend and resume a process.",
+    "parts": [
+     "A (in class): PCB through /proc",
+     "B (at home): Ctrl-Z / kill -STOP / kill -CONT",
+     "C (optional): parent chain to PID 1"
+    ]
+   },
+   "points": [
+    "<b>OS roles:</b> referee (shares resources), magician (illusions like virtual memory), glue (common services).",
+    "<b>Evolution:</b> serial &rarr; simple batch (monitor overhead) &rarr; multiprogrammed batch &rarr; time sharing.",
+    "<b>Utilization example:</b> read 15&micro;s, compute 1&micro;s, write 15&micro;s &rArr; CPU busy 1/31 &asymp; 3.2%. Multiprogramming fills the I/O waits.",
+    "<b>Multiprogramming vs multiprocessing:</b> interleaving on one CPU vs. several CPUs.",
+    "<b>Program vs process:</b> passive file vs. active execution with its own context."
+   ],
+   "debrief": [
+    "Preempted CPU hog is <b>Ready</b>, not Blocked; <code>R</code> covers Ready <i>and</i> Running.",
+    "The shell is <b>Blocked</b> while <code>ps</code> runs (waiting for its child).",
+    "<code>TIME</code> is CPU time, not wall-clock time; it stops growing while sleeping.",
+    "Name transitions by event: Admit, Dispatch, Timeout, Event wait, Event occurs, Release.",
+    "Questions raised: how the scheduler picks the next process (Lesson 04), time-slice length, <code>D</code> state = uninterruptible sleep (disk I/O), <code>-Wall</code> = compiler warnings."
+   ],
+   "timeline": [
+    [
+     "2:00",
+     "No reading check (Check 04 was deleted)"
+    ],
+    [
+     "2:05",
+     "Lesson 01 core lecture (Introduction, Services and Evolution, History)"
+    ],
+    [
+     "2:25",
+     "Lab 01 debrief"
+    ],
+    [
+     "2:35",
+     "Lab 02 Part A"
+    ],
+    [
+     "3:10",
+     "Assign HW1; Part B at home"
+    ]
+   ],
+   "notes": [
+    "Homework 1 assigned (now due Mon 12/21).",
+    "29 of 33 submitted Lab 02."
+   ],
+   "assigned": [
+    "Homework 1"
+   ],
+   "due": [
+    "Lab 02: /proc and Suspended Processes"
+   ]
+  },
+  {
+   "n": 5,
+   "date": "Fri 12/11",
+   "iso": "2026-12-11",
+   "topic": "Interrupts, Context Switches, and fork()",
+   "headline": "Interrupts, context switches, fork() &mdash; Lab 03",
+   "reading": {
+    "page": {
+     "title": "Reading 05 (Fri 12/11): Interrupts, Context Switches, and fork()",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-05-fri-12-slash-11-interrupts-context-switches-and-fork",
+     "published": true
+    },
+    "minutes": 30,
+    "sections": [
+     "L02: Interrupts, the Kernel, and Context Switches",
+     "L02: Process Creation in Unix",
+     "L01: The Process",
+     "L01: The Memory Hierarchy"
+    ],
+    "focus": [
+     "Distinguish between an interrupt, a trap, and a supervisor call.",
+     "What is the difference between a mode switch and a process (context) switch? Which is more expensive, and why?",
+     "What does <code>fork()</code> return to the parent? To the child? On failure?",
+     "What is a zombie process, and how does <code>wait()</code> prevent one?",
+     "From Lesson 01: What is the principle of locality, and why does it make the memory hierarchy (and cache memory) effective?"
+    ],
+    "inclass": "<b>Lab 03:</b> predict, run, and explain <code>fork()</code> programs; create a zombie process and then fix it.",
+    "review_only": false
+   },
+   "check": {
+    "name": "Reading Check 05 (Fri 12/11)",
+    "url": "https://canvas.latech.edu/courses/33873/assignments/340082",
+    "published": true,
+    "due": "2026-12-11T14:07",
+    "questions": 5,
+    "opens": "2026-12-11T14:00",
+    "minutes": 7
+   },
+   "lab_page": {
+    "title": "Lab 03 (Fri 12/11): fork(), Zombies, and Orphans",
+    "url": "https://canvas.latech.edu/courses/33873/pages/lab-03-fri-12-slash-11-fork-zombies-and-orphans",
+    "published": true
+   },
+   "lab_assignment": {
+    "name": "Lab 03: fork(), Zombies, and Orphans",
+    "url": "https://canvas.latech.edu/courses/33873/assignments/340085",
+    "published": true,
+    "due": "2026-12-11T23:59"
+   },
+   "activity": {
+    "name": "Lab 03: fork(), Zombies, and Orphans",
+    "handout": true,
+    "summary": "Predict-then-run fork() puzzles, zombie + fix with wait(), orphan, buggy 3-children loop.",
+    "parts": [
+     "A: notes example, run 5 times",
+     "B: p1&ndash;p4 predictions",
+     "C: zombie and orphan",
+     "D: three.c bug hunt"
+    ]
+   },
+   "points": [
+    "<b>Three ways the OS gets control:</b> interrupt (timer, I/O), trap (divide by zero), supervisor call (open(), fork()). fork() itself is a system call.",
+    "<b>Mode switch vs process switch:</b> every syscall is a mode switch; only some cause a process switch. Process switch = 7 steps, pure overhead.",
+    "<b>fork() returns</b> &gt;0 to parent, 0 to child, &lt;0 on failure. Run order is not guaranteed.",
+    "<b>Lesson 01 tie-in:</b> after fork() there is one program and two processes. Locality: temporal vs spatial."
+   ],
+   "debrief": [
+    "PCB categories: \"processor state information\" is only saved registers (PC, SP, flags). State/Threads/VmRSS/context switches are process control info.",
+    "Stopped (T) is not textbook Suspend: it stays in RAM (VmRSS unchanged).",
+    "Good catch to show: the counter printed immediately after resume because its sleep() timer fired while stopped &mdash; event occurs during suspension (Blocked/Suspend &rarr; Ready/Suspend).",
+    "Voluntary vs nonvoluntary context switches = blocked itself vs preempted.",
+    "One student asked whether the same agent must resume a stopped process (any process with permission can send SIGCONT)."
+   ],
+   "timeline": [
+    [
+     "2:00",
+     "Reading Check 05 (7 min, 5 questions)"
+    ],
+    [
+     "2:07",
+     "Lab 02 debrief"
+    ],
+    [
+     "2:13",
+     "Reading 05 bridge: interrupts, mode vs process switch, fork() returns"
+    ],
+    [
+     "2:20",
+     "Lab 03"
+    ],
+    [
+     "3:10",
+     "Reminders: Monday reading is long; HW1 due Mon 12/21; Lab 03 due tonight"
+    ]
+   ],
+   "notes": [
+    "Reading 05 includes Lesson 01: The Process, The Memory Hierarchy.",
+    "Lab 03 due 11:59 PM."
+   ],
+   "assigned": [],
+   "due": [
+    "Lab 03: fork(), Zombies, and Orphans"
+   ]
+  },
+  {
+   "n": 6,
+   "date": "Mon 12/14",
+   "iso": "2026-12-14",
+   "topic": "Processes vs. Threads and Multicore",
+   "headline": "Processes vs threads, multicore; finish Lesson 01",
+   "reading": {
+    "page": {
+     "title": "Reading 06 (Mon 12/14): Processes vs. Threads and Multicore",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-06-mon-12-slash-14-processes-vs-threads-and-multicore",
+     "published": true
+    },
+    "minutes": 50,
+    "sections": [
+     "L03: Multiprogramming and CPU Utilization",
+     "L03: Processes and Threads",
+     "L03: Multicore Programming",
+     "L03: Thread States and Synchronization",
+     "L01: OS Responsibilities",
+     "L01: Fault Tolerance"
+    ],
+    "focus": [
+     "Using the model CPU utilization = 1 &minus; p<sup>n</sup>, explain what p and n represent.",
+     "What does every thread in a process share, and what does each thread have of its own?",
+     "Explain the difference between concurrency and parallelism. Can a single-core system be parallel?",
+     "Which states does a thread have, and why does a thread usually not have a Suspend state?",
+     "From Lesson 01: Define the three parts of the CIA triad. A system has an MTTF of 500 hours and an MTTR of 5 hours; what is its availability?"
+    ],
+    "inclass": "Measure speedup: run the same CPU-bound job with 1, 2, 4, and 8 threads and explain the numbers you get.",
+    "review_only": false
+   },
+   "check": {
+    "name": "Reading Check 06 (Mon 12/14)",
+    "url": "https://canvas.latech.edu/courses/33873/assignments/340088",
+    "published": true,
+    "due": "2026-12-14T14:07",
+    "questions": 5,
+    "opens": "2026-12-14T14:00",
+    "minutes": 7
+   },
+   "activity": {
+    "name": "Thread speedup measurement",
+    "handout": false,
+    "summary": "Run the same CPU-bound job with 1, 2, 4, and 8 threads and explain the speedup (or lack of it)."
+   },
+   "points": [
+    "<b>CPU utilization = 1 &minus; p<sup>n</sup>:</b> 8 GB example (p = 0.8): 3 processes 48.8%, 7 &rarr; 79%, 11 &rarr; 91.4%. Diminishing returns.",
+    "<b>Process = unit of resource ownership; thread = unit of dispatching.</b> Threads share code, data, open files; each has its own PC, registers, stack.",
+    "Thread benefits: faster create/terminate, faster switch, cheaper communication.",
+    "<b>Concurrency vs parallelism:</b> a single core can be concurrent but not parallel. Data vs task parallelism. Amdahl's Law.",
+    "Threads have Ready/Running/Blocked but no Suspend (suspension is per address space).",
+    "<b>Lesson 01:</b> CIA triad; fairness / differential responsiveness / efficiency; availability = MTTF/(MTTF+MTTR); permanent vs transient vs intermittent faults; spatial / temporal / information redundancy."
+   ],
+   "debrief": [
+    "Lab 03: expect p4 (printf buffering) to be the most-missed prediction.",
+    "Check that students found the one-line fix for three.c; it is the HW1 pattern."
+   ],
+   "notes": [
+    "Reading Check 06 is 7 minutes, 5 questions (2 on Lesson 01).",
+    "Reading 06 is long (~45 min) because it finishes Lesson 01.",
+    "Lab handout for today is not written yet."
+   ],
+   "assigned": []
+  },
+  {
+   "n": 7,
+   "date": "Wed 12/16",
+   "iso": "2026-12-16",
+   "topic": "Thread Implementations and Pthreads",
+   "headline": "Thread implementations and Pthreads",
+   "reading": {
+    "page": {
+     "title": "Reading 07 (Wed 12/16): Thread Implementations and Pthreads",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-07-wed-12-slash-16-thread-implementations-and-pthreads",
+     "published": false
+    },
+    "minutes": 30,
+    "sections": [
+     "L03: User-Level and Kernel-Level Threads",
+     "L03: Thread Libraries and Pthreads",
+     "L03: Fork-Join Parallelism",
+     "L03: Threading Issues"
+    ],
+    "focus": [
+     "Compare user-level and kernel-level threads. Give two advantages and one disadvantage of each.",
+     "Why does a blocking system call in a pure ULT system block the whole process?",
+     "What do <code>pthread_create</code>, <code>pthread_join</code>, and <code>pthread_exit</code> do?",
+     "In the \"several threads with arguments\" example, why is each thread passed <code>&amp;ids[i]</code> instead of <code>&amp;i</code>?"
+    ],
+    "inclass": "Write a pthreads program from scratch: pass each thread its own arguments, join them, and collect results. This is the start of Homework 2.",
+    "review_only": false
+   },
+   "check": {
+    "name": "Reading Check 07 (Wed 12/16)",
+    "url": "https://canvas.latech.edu/courses/33873/assignments/340089",
+    "published": false,
+    "due": "2026-12-16T14:05",
+    "questions": 3,
+    "opens": "2026-12-16T14:00",
+    "minutes": 5
+   },
+   "activity": {
+    "name": "Pthreads from scratch (starts HW2)",
+    "handout": false,
+    "summary": "Pass each thread a struct, join, collect results."
+   },
+   "points": [
+    "<b>ULT vs KLT:</b> ULT switches cheaply and runs anywhere, but a blocking syscall blocks the whole process and there is no true parallelism. KLT gives parallelism, but each switch is a mode switch.",
+    "Jacketing; the combined approach; many-to-one / one-to-one (Linux, Windows) / many-to-many.",
+    "<code>pthread_create</code>, <code>pthread_join</code>, <code>pthread_exit</code>; compile with <code>-pthread</code>.",
+    "Why pass <code>&amp;ids[i]</code> and not <code>&amp;i</code>.",
+    "Fork-join pattern; parallel array sum.",
+    "fork() in a multithreaded process copies only the calling thread; locks held by other threads stay locked."
+   ],
+   "notes": [
+    "Homework 2 assigned.",
+    "Lab handout for today is not written yet."
+   ],
+   "assigned": [
+    "Homework 2"
+   ]
+  },
+  {
+   "n": 8,
+   "date": "Fri 12/18",
+   "iso": "2026-12-18",
+   "topic": "Scheduling Basics and FCFS",
+   "headline": "Scheduling basics and FCFS",
+   "reading": {
+    "page": {
+     "title": "Reading 08 (Fri 12/18): Scheduling Basics and FCFS",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-08-fri-12-slash-18-scheduling-basics-and-fcfs",
+     "published": false
+    },
+    "minutes": 30,
+    "sections": [
+     "L04: Types of Scheduling",
+     "L04: Scheduling Criteria",
+     "L04: Process Behavior and the CPU Scheduler",
+     "L04: First-Come, First-Served"
+    ],
+    "focus": [
+     "Name the four types of scheduling and the decision each one makes.",
+     "Define turnaround time and response time. Which fits batch jobs, and which fits interactive users?",
+     "What is the difference between a CPU-bound and an I/O-bound process?",
+     "What is the convoy effect? Which algorithm suffers from it?"
+    ],
+    "inclass": "Draw FCFS Gantt charts by hand, then reorder the same jobs to see the convoy effect.",
+    "review_only": false
+   },
+   "check": {
+    "name": "Reading Check 08 (Fri 12/18)",
+    "url": "https://canvas.latech.edu/courses/33873/assignments/340090",
+    "published": false,
+    "due": "2026-12-18T14:05",
+    "questions": 3,
+    "opens": "2026-12-18T14:00",
+    "minutes": 5
+   },
+   "activity": {
+    "name": "FCFS Gantt charts and the convoy effect",
+    "handout": false,
+    "summary": "Draw Gantt charts by hand, compute turnaround and waiting time, then reorder the jobs."
+   },
+   "points": [
+    "Four types of scheduling: long-, medium-, short-term, I/O; where each sits on the state diagram.",
+    "Criteria: turnaround (batch) vs response time (interactive); throughput, utilization, fairness. They conflict.",
+    "CPU-bound vs I/O-bound; four decision points; preemptive vs nonpreemptive.",
+    "Selection function w, e, s; dispatch latency.",
+    "<b>FCFS:</b> order P1(24), P2(3), P3(3) &rArr; avg wait 17; reorder &rArr; 3. The convoy effect."
+   ],
+   "notes": [
+    "Last class before break.",
+    "Remind: Homework 1 due Mon 12/21 at 11:59 PM.",
+    "Lab handout for today is not written yet."
+   ],
+   "assigned": []
+  },
+  {
+   "n": 9,
+   "date": "Mon 1/4",
+   "iso": "2027-01-04",
+   "topic": "SJF, SRTF, and Round Robin",
+   "headline": "SJF, SRTF, Round Robin",
+   "reading": {
+    "page": {
+     "title": "Reading 09 (Mon 1/4): SJF, SRTF, and Round Robin",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-09-mon-1-slash-4-sjf-srtf-and-round-robin",
+     "published": false
+    },
+    "minutes": 15,
+    "sections": [
+     "L04: Shortest Job First and SRTF",
+     "L04: Round Robin"
+    ],
+    "focus": [
+     "Why is SJF optimal for average waiting time, and why is it difficult to implement?",
+     "Write the exponential averaging formula and explain what &alpha; controls.",
+     "How does SRTF differ from SJF?",
+     "What happens to Round Robin when q is very large? When q is very small?"
+    ],
+    "inclass": "Run one workload under SJF, SRTF, and Round Robin, then change the quantum and compare.",
+    "review_only": false
+   },
+   "activity": {
+    "name": "Same workload under SJF, SRTF, RR",
+    "handout": false,
+    "summary": "Compare metrics; vary the RR quantum."
+   },
+   "points": [
+    "Start with a 10-minute recap of FCFS and the metrics (after the break).",
+    "SJF is optimal for average waiting time but needs the next burst length: exponential averaging &tau;<sub>n+1</sub> = &alpha;t<sub>n</sub> + (1&minus;&alpha;)&tau;<sub>n</sub>.",
+    "SRTF = preemptive SJF.",
+    "Round Robin: max wait (n&minus;1)q; large q &rarr; FCFS, tiny q &rarr; switching overhead."
+   ],
+   "notes": [
+    "Reading checks for Day 9 onward are not created yet."
+   ],
+   "assigned": []
+  },
+  {
+   "n": 10,
+   "date": "Wed 1/6",
+   "iso": "2027-01-06",
+   "topic": "Priority, Multilevel Queues, and Practice",
+   "headline": "Priority, multilevel queues, practice",
+   "reading": {
+    "page": {
+     "title": "Reading 10 (Wed 1/6): Priority, Multilevel Queues, and Practice",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-10-wed-1-slash-6-priority-multilevel-queues-and-practice",
+     "published": false
+    },
+    "minutes": 25,
+    "sections": [
+     "L04: Priority Scheduling and Multilevel Queues",
+     "L04: Practice Problems"
+    ],
+    "focus": [
+     "What is starvation, which algorithms can cause it, and how does aging prevent it?",
+     "What is the difference between a multilevel queue and a multilevel feedback queue?",
+     "For each algorithm (FCFS, SJF, SRTF, RR, Priority), state whether it is preemptive and whether it can cause starvation."
+    ],
+    "inclass": "Scheduler showdown: each team runs one algorithm on a shared workload and we compare results. Homework 3 starts here.",
+    "review_only": false
+   },
+   "activity": {
+    "name": "Scheduler showdown (starts HW3)",
+    "handout": false,
+    "summary": "Teams run one algorithm each on a shared workload; compare."
+   },
+   "points": [
+    "Priority scheduling; starvation and aging.",
+    "Multilevel queue vs multilevel feedback queue.",
+    "Table: for FCFS, SJF, SRTF, RR, Priority &mdash; preemptive? can it starve?"
+   ],
+   "notes": [
+    "Homework 2 due.",
+    "Homework 3 assigned."
+   ],
+   "assigned": [
+    "Homework 3"
+   ],
+   "due": [
+    "Homework 2"
+   ]
+  },
+  {
+   "n": 11,
+   "date": "Fri 1/8",
+   "iso": "2027-01-08",
+   "topic": "Midterm Review",
+   "headline": "Midterm review (Lessons 01&ndash;04)",
+   "reading": {
+    "page": {
+     "title": "Reading 11 (Fri 1/8): Midterm Review",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-11-fri-1-slash-8-midterm-review",
+     "published": false
+    },
+    "minutes": 60,
+    "sections": [
+     "L01: Lesson 01 Review Questions",
+     "L02: Lesson 02 Review Questions",
+     "L03: Lesson 03 Review Questions",
+     "L04: Lesson 04 Review Questions"
+    ],
+    "focus": [
+     "Work through the Review Questions for Lessons 01&ndash;04 without looking at the notes first.",
+     "Mark every question you could not answer. Bring the two hardest ones to class."
+    ],
+    "inclass": "Midterm review driven by your questions. There is no reading check today.",
+    "review_only": false
+   },
+   "points": [
+    "Driven by the two hardest review questions each student brings.",
+    "Hot spots: five/seven-state model, PCB vs process image, mode vs process switch, fork(), threads (ULT vs KLT), scheduling calculations."
+   ],
+   "timeline": [
+    [
+     "2:00",
+     "No reading check"
+    ],
+    [
+     "2:05",
+     "Student questions from the Review Questions"
+    ],
+    [
+     "2:45",
+     "Scheduling practice problem"
+    ],
+    [
+     "3:10",
+     "Midterm logistics: no phones"
+    ]
+   ],
+   "notes": [
+    "No reading check today."
+   ],
+   "assigned": []
+  },
+  {
+   "n": 12,
+   "date": "Mon 1/11",
+   "iso": "2027-01-11",
+   "topic": "Midterm Exam",
+   "headline": "MIDTERM EXAM",
+   "points": [
+    "Lessons 01&ndash;04. No cell phones (automatic zero)."
+   ],
+   "timeline": [
+    [
+     "2:00",
+     "Midterm exam"
+    ]
+   ],
+   "notes": [
+    "Midterm worth 25%."
+   ],
+   "assigned": [],
+   "due": [
+    "Midterm"
+   ]
+  },
+  {
+   "n": 13,
+   "date": "Wed 1/13",
+   "iso": "2027-01-13",
+   "topic": "Multiprocessor Systems and Processor Assignment",
+   "headline": "Multiprocessor systems and processor assignment",
+   "reading": {
+    "page": {
+     "title": "Reading 13 (Wed 1/13): Multiprocessor Systems and Processor Assignment",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-13-wed-1-slash-13-multiprocessor-systems-and-processor-assignment",
+     "published": false
+    },
+    "minutes": 25,
+    "sections": [
+     "L05: Classifications of Multiprocessor Systems",
+     "L05: Synchronization Granularity",
+     "L05: Design Issues and Processor Assignment"
+    ],
+    "focus": [
+     "Describe the three classifications of multiprocessor systems. Which one does SMP belong to?",
+     "What is synchronization granularity? List the five grain sizes from finest to coarsest.",
+     "Compare static and dynamic assignment of processes to processors. What problem does static assignment cause?",
+     "How does the peer architecture differ from primary/secondary, and why does it complicate the OS?"
+    ],
+    "inclass": "Use <code>nproc</code>, <code>taskset</code>, and <code>htop</code> to pin work to specific cores and watch per-core load.",
+    "review_only": false
+   },
+   "activity": {
+    "name": "Core pinning with nproc / taskset / htop",
+    "handout": false,
+    "summary": "Pin work to cores and watch per-core load."
+   },
+   "points": [
+    "Classifications: loosely coupled (distributed/cluster), functionally specialized, tightly coupled (SMP).",
+    "Synchronization granularity, fine &rarr; independent; coarse-grained apps run with little change.",
+    "Static vs dynamic assignment (load imbalance).",
+    "Primary/secondary vs peer architecture."
+   ],
+   "notes": [
+    "Homework 3 due."
+   ],
+   "assigned": [],
+   "due": [
+    "Homework 3"
+   ]
+  },
+  {
+   "n": 14,
+   "date": "Fri 1/15",
+   "iso": "2027-01-15",
+   "topic": "Multiprocessor Process and Thread Scheduling",
+   "headline": "Multiprocessor process and thread scheduling",
+   "reading": {
+    "page": {
+     "title": "Reading 14 (Fri 1/15): Multiprocessor Process and Thread Scheduling",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-14-fri-1-slash-15-multiprocessor-process-and-thread-scheduling",
+     "published": false
+    },
+    "minutes": 25,
+    "sections": [
+     "L05: Process Scheduling",
+     "L05: Thread Scheduling and Load Sharing",
+     "L05: Gang, Dedicated, and Dynamic Scheduling"
+    ],
+    "focus": [
+     "Why does the choice of process scheduling algorithm matter less on a multiprocessor than on a uniprocessor?",
+     "Name and briefly describe the four approaches to multiprocessor thread scheduling.",
+     "Give two advantages and three disadvantages of load sharing.",
+     "What is gang scheduling? Explain the difference between uniform and weighted gang scheduling."
+    ],
+    "inclass": "Paper simulation: schedule 8 threads on 4 cores using load sharing and then gang scheduling, and compare idle time.",
+    "review_only": false
+   },
+   "activity": {
+    "name": "Paper simulation: 8 threads on 4 cores",
+    "handout": false,
+    "summary": "Load sharing vs gang scheduling; compare idle time."
+   },
+   "points": [
+    "Why the process-scheduling algorithm matters less with many CPUs.",
+    "Four approaches: load sharing, gang scheduling, dedicated processor assignment, dynamic scheduling.",
+    "Load sharing pros/cons and its three versions; uniform vs weighted gang scheduling."
+   ],
+   "assigned": []
+  },
+  {
+   "n": 15,
+   "date": "Wed 1/20",
+   "iso": "2027-01-20",
+   "topic": "Race Conditions and the Critical Section Problem",
+   "headline": "Race conditions and the critical-section problem",
+   "reading": {
+    "page": {
+     "title": "Reading 15 (Wed 1/20): Race Conditions and the Critical Section Problem",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-15-wed-1-slash-20-race-conditions-and-the-critical-section-problem",
+     "published": false
+    },
+    "minutes": 25,
+    "sections": [
+     "L06: Background and Race Conditions",
+     "L06: Key Terms",
+     "L06: The Critical Section Problem"
+    ],
+    "focus": [
+     "What is a race condition? Which process \"loses\" the race, and why does that matter?",
+     "Why can <code>counter++</code> produce a wrong result when two threads run it at the same time? Show an interleaving that loses an update.",
+     "Define: atomic operation, critical section, mutual exclusion, deadlock, livelock, and starvation.",
+     "State the three requirements for a solution to the critical-section problem."
+    ],
+    "inclass": "Race condition lab: break a shared counter with two threads and find the critical section.",
+    "review_only": false
+   },
+   "activity": {
+    "name": "Race-condition lab",
+    "handout": false,
+    "summary": "Two threads, shared counter, wrong totals; find the critical section."
+   },
+   "points": [
+    "Race condition; the \"loser\" (last writer) decides the value. <code>next_available_pid</code> example.",
+    "<code>counter++</code> is load/add/store; show a lost-update interleaving.",
+    "Atomic operation, critical section, mutual exclusion, deadlock, livelock, starvation.",
+    "Entry / critical / exit / remainder sections; requirements: mutual exclusion, progress, bounded waiting."
+   ],
+   "notes": [
+    "No class Mon 1/18 (MLK Day)."
+   ],
+   "assigned": []
+  },
+  {
+   "n": 16,
+   "date": "Fri 1/22",
+   "iso": "2027-01-22",
+   "topic": "Peterson's Algorithm and Hardware Support",
+   "headline": "Peterson's algorithm and hardware support",
+   "reading": {
+    "page": {
+     "title": "Reading 16 (Fri 1/22): Peterson's Algorithm and Hardware Support",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-16-fri-1-slash-22-petersons-algorithm-and-hardware-support",
+     "published": false
+    },
+    "minutes": 25,
+    "sections": [
+     "L06: Software Solutions and Peterson's Algorithm",
+     "L06: Memory Barriers",
+     "L06: Hardware Instructions"
+    ],
+    "focus": [
+     "For Attempt 2 (the flag array), show an interleaving that violates mutual exclusion.",
+     "Write Peterson's algorithm and explain the roles of <code>flag</code> and <code>turn</code>.",
+     "Why is Peterson's algorithm not guaranteed to work on modern architectures? What is a memory barrier?",
+     "Describe what test-and-set does and how it can implement mutual exclusion."
+    ],
+    "inclass": "Trace Peterson's algorithm, then remove one line and find an interleaving that breaks it.",
+    "review_only": false
+   },
+   "activity": {
+    "name": "Break Peterson's algorithm",
+    "handout": false,
+    "summary": "Trace it, remove one line, find an interleaving that violates mutual exclusion."
+   },
+   "points": [
+    "Attempt 1 (turn): strict alternation, fails progress. Attempt 2 (flags): both can enter.",
+    "Peterson's: flag + turn; why <code>turn = j</code> comes before the loop.",
+    "Instruction reordering and memory barriers; strongly vs weakly ordered memory.",
+    "Test-and-set, compare-and-swap; busy waiting and spinlocks."
+   ],
+   "assigned": []
+  },
+  {
+   "n": 17,
+   "date": "Mon 1/25",
+   "iso": "2027-01-25",
+   "topic": "Mutexes, Semaphores, and Monitors",
+   "headline": "Mutexes, semaphores, monitors",
+   "reading": {
+    "page": {
+     "title": "Reading 17 (Mon 1/25): Mutexes, Semaphores, and Monitors",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-17-mon-1-slash-25-mutexes-semaphores-and-monitors",
+     "published": false
+    },
+    "minutes": 25,
+    "sections": [
+     "L06: Mutex Locks",
+     "L06: Semaphores",
+     "L06: Monitors and Other Mechanisms"
+    ],
+    "focus": [
+     "What are the two operations on a mutex lock? Why must they be atomic?",
+     "What is the key difference between a mutex and a binary semaphore?",
+     "If a semaphore's count is &minus;3, what does that tell you?",
+     "Show how a semaphore initialized to 0 can force S1 in one thread to run before S2 in another."
+    ],
+    "inclass": "Fix the race condition from Day 15 with a mutex, then build a producer&ndash;consumer buffer with semaphores.",
+    "review_only": false
+   },
+   "activity": {
+    "name": "Mutex fix + producer/consumer",
+    "handout": false,
+    "summary": "Fix the Day 15 counter, then a bounded buffer with semaphores."
+   },
+   "points": [
+    "Mutex acquire/release must be atomic.",
+    "Mutex vs binary semaphore (ownership). semWait/semSignal; a count of &minus;3 = three waiting.",
+    "Strong vs weak semaphores; a semaphore initialized to 0 forces ordering.",
+    "Monitors and condition variables: signal with no waiter is lost (a semaphore remembers). Event flags (AND vs OR)."
+   ],
+   "assigned": []
+  },
+  {
+   "n": 18,
+   "date": "Wed 1/27",
+   "iso": "2027-01-27",
+   "topic": "Deadlock Conditions and Resource Allocation Graphs",
+   "headline": "Deadlock conditions and resource allocation graphs",
+   "reading": {
+    "page": {
+     "title": "Reading 18 (Wed 1/27): Deadlock Conditions and Resource Allocation Graphs",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-18-wed-1-slash-27-deadlock-conditions-and-resource-allocation-graphs",
+     "published": false
+    },
+    "minutes": 30,
+    "sections": [
+     "L07: Deadlock and the Dining Philosophers",
+     "L07: Conditions for Deadlock",
+     "L07: Resource Allocation Graphs",
+     "L07: Approaches to Handling Deadlock"
+    ],
+    "focus": [
+     "Describe the dining philosophers problem and explain how it can deadlock.",
+     "List and explain the four conditions for deadlock.",
+     "If a resource allocation graph has no cycle, what can you conclude? What if it has a cycle?",
+     "Compare the three general approaches to handling deadlock."
+    ],
+    "inclass": "Create a real deadlock with two threads and two mutexes, draw its resource allocation graph, and fix it.",
+    "review_only": false
+   },
+   "activity": {
+    "name": "Make and fix a real deadlock",
+    "handout": false,
+    "summary": "Two threads, two mutexes, opposite order; draw the RAG; fix with lock ordering."
+   },
+   "points": [
+    "Dining philosophers; deadlock is permanent.",
+    "Four conditions: mutual exclusion, hold and wait, no preemption, circular wait.",
+    "Reusable vs consumable resources; request and assignment edges.",
+    "No cycle &rArr; no deadlock; cycle with single instances &rArr; deadlock; multiple instances &rArr; maybe.",
+    "Approaches: prevent, avoid, detect (or ignore)."
+   ],
+   "assigned": []
+  },
+  {
+   "n": 19,
+   "date": "Fri 1/29",
+   "iso": "2027-01-29",
+   "topic": "Prevention, the Banker's Algorithm, and Detection",
+   "headline": "Prevention, the Banker's algorithm, detection",
+   "reading": {
+    "page": {
+     "title": "Reading 19 (Fri 1/29): Prevention, the Banker's Algorithm, and Detection",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-19-fri-1-slash-29-prevention-the-bankers-algorithm-and-detection",
+     "published": false
+    },
+    "minutes": 40,
+    "sections": [
+     "L07: Deadlock Prevention",
+     "L07: Deadlock Avoidance and the Banker's Algorithm",
+     "L07: Deadlock Detection and Recovery",
+     "L07: Practice Problems"
+    ],
+    "focus": [
+     "How does a linear ordering of resource types prevent circular wait?",
+     "What is a safe state? Is every unsafe state deadlocked?",
+     "Define the Available, Max, Allocation, and Need data structures in the banker's algorithm.",
+     "List four ways to recover from deadlock."
+    ],
+    "inclass": "Banker's algorithm in pairs: find safe sequences and decide whether to grant or deny requests.",
+    "review_only": false
+   },
+   "activity": {
+    "name": "Banker's algorithm in pairs",
+    "handout": false,
+    "summary": "Find safe sequences; grant or deny requests."
+   },
+   "points": [
+    "Preventing each condition; linear ordering of resources fixes circular wait.",
+    "Safe state; unsafe is not necessarily deadlocked.",
+    "Banker's: Available, Max, Allocation, Need = Max &minus; Allocation; safety and resource-request algorithms.",
+    "Detection frequency trade-off; recovery options and choosing a victim."
+   ],
+   "assigned": []
+  },
+  {
+   "n": 20,
+   "date": "Mon 2/1",
+   "iso": "2027-02-01",
+   "topic": "Memory Management Requirements and Fragmentation",
+   "headline": "Memory management requirements and fragmentation",
+   "reading": {
+    "page": {
+     "title": "Reading 20 (Mon 2/1): Memory Management Requirements and Fragmentation",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-20-mon-2-slash-1-memory-management-requirements-and-fragmentation",
+     "published": false
+    },
+    "minutes": 25,
+    "sections": [
+     "L08: Background",
+     "L08: Requirements of Memory Management",
+     "L08: Fragmentation"
+    ],
+    "focus": [
+     "List the five requirements of memory management.",
+     "How do base and limit registers provide protection? Why must the instructions that load them be privileged?",
+     "Define internal and external fragmentation and give an example of each."
+    ],
+    "inclass": "Simulate first-fit, best-fit, and next-fit placement and measure the fragmentation each one leaves.",
+    "review_only": false
+   },
+   "activity": {
+    "name": "Placement simulation",
+    "handout": false,
+    "summary": "First-fit, best-fit, next-fit; measure fragmentation."
+   },
+   "points": [
+    "Five requirements: relocation, protection, sharing, logical organization, physical organization.",
+    "Base and limit registers; loading them must be privileged.",
+    "Internal vs external fragmentation."
+   ],
+   "assigned": []
+  },
+  {
+   "n": 21,
+   "date": "Wed 2/3",
+   "iso": "2027-02-03",
+   "topic": "Partitioning and the Buddy System",
+   "headline": "Partitioning and the buddy system",
+   "reading": {
+    "page": {
+     "title": "Reading 21 (Wed 2/3): Partitioning and the Buddy System",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-21-wed-2-slash-3-partitioning-and-the-buddy-system",
+     "published": false
+    },
+    "minutes": 15,
+    "sections": [
+     "L08: Partitioning",
+     "L08: The Buddy System"
+    ],
+    "focus": [
+     "Compare fixed and dynamic partitioning. Which kind of fragmentation does each suffer from?",
+     "What is compaction, and what does it cost?",
+     "Describe the first-fit, best-fit, and next-fit placement algorithms.",
+     "How does the buddy system allocate a block? How does it free one?"
+    ],
+    "inclass": "Trace buddy-system allocations and frees by hand.",
+    "review_only": false
+   },
+   "activity": {
+    "name": "Buddy system traces",
+    "handout": false,
+    "summary": "Allocate and free by hand."
+   },
+   "points": [
+    "Fixed vs dynamic partitioning (internal vs external fragmentation); compaction and its cost.",
+    "First-fit, best-fit, next-fit.",
+    "Buddy system: split to allocate, coalesce buddies on free."
+   ],
+   "notes": [
+    "Homework 4 assigned."
+   ],
+   "assigned": [
+    "Homework 4"
+   ]
+  },
+  {
+   "n": 22,
+   "date": "Fri 2/5",
+   "iso": "2027-02-05",
+   "topic": "Paging, Segmentation, and Virtual Memory",
+   "headline": "Paging, segmentation, virtual memory",
+   "reading": {
+    "page": {
+     "title": "Reading 22 (Fri 2/5): Paging, Segmentation, and Virtual Memory",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-22-fri-2-slash-5-paging-segmentation-and-virtual-memory",
+     "published": false
+    },
+    "minutes": 40,
+    "sections": [
+     "L08: Paging",
+     "L08: Segmentation",
+     "L08: Virtual Memory",
+     "L08: Practice Problems"
+    ],
+    "focus": [
+     "Describe simple paging. What are pages, frames, and the page table?",
+     "How is a logical address split into a page number and an offset? How is the physical address formed?",
+     "Compare paging and segmentation.",
+     "What is demand paging, and what is a page fault?"
+    ],
+    "inclass": "Translate logical addresses to physical addresses, then read a live process's memory map in <code>/proc</code>.",
+    "review_only": false
+   },
+   "activity": {
+    "name": "Address translation + /proc/&lt;pid&gt;/maps",
+    "handout": false,
+    "summary": "Translate addresses by hand, then read a live process memory map."
+   },
+   "points": [
+    "Pages, frames, page table; logical address = page number + offset.",
+    "2,048-byte pages, 10,000-byte process: 5 pages, 240 bytes internal fragmentation; worst case page &minus; 1, average page/2.",
+    "Segmentation and segment tables; paging vs segmentation.",
+    "Virtual memory benefits; the MMU; demand paging and page faults."
+   ],
+   "notes": [
+    "Last day to drop with a W.",
+    "Mardi Gras break next (Feb 8&ndash;10)."
+   ],
+   "assigned": []
+  },
+  {
+   "n": 23,
+   "date": "Fri 2/12",
+   "iso": "2027-02-12",
+   "topic": "Disks, Disk Performance, and SSDs",
+   "headline": "Disks, disk performance, SSDs",
+   "reading": {
+    "page": {
+     "title": "Reading 23 (Fri 2/12): Disks, Disk Performance, and SSDs",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-23-fri-2-slash-12-disks-disk-performance-and-ssds",
+     "published": false
+    },
+    "minutes": 30,
+    "sections": [
+     "L09: Hard Disk Drives",
+     "L09: Disk Performance",
+     "L09: Nonvolatile Memory Devices",
+     "L09: Disk Equations and Examples"
+    ],
+    "focus": [
+     "Define track, sector, and cylinder.",
+     "Write the formulas for rotation time and average rotational latency. What is the average rotational latency of a 10,000 RPM disk?",
+     "What is the difference between access time and transfer time?",
+     "Why do disk scheduling algorithms not help SSDs?"
+    ],
+    "inclass": "Compute disk access times from a real drive spec and compare an HDD with an SSD.",
+    "review_only": false
+   },
+   "activity": {
+    "name": "Disk access-time calculations",
+    "handout": false,
+    "summary": "Compute access times from a real drive spec; compare HDD and SSD."
+   },
+   "points": [
+    "Track, sector, cylinder; head crash.",
+    "Seek time = startup + traversal + settling; rotational latency: 10,000 RPM &rArr; 6 ms/rotation, 3 ms average.",
+    "Access time vs transfer time; random vs sequential reads.",
+    "SSD vs HDD; why disk scheduling does not help SSDs."
+   ],
+   "assigned": []
+  },
+  {
+   "n": 24,
+   "date": "Mon 2/15",
+   "iso": "2027-02-15",
+   "topic": "Disk Scheduling",
+   "headline": "Disk scheduling",
+   "reading": {
+    "page": {
+     "title": "Reading 24 (Mon 2/15): Disk Scheduling",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-24-mon-2-slash-15-disk-scheduling",
+     "published": false
+    },
+    "minutes": 30,
+    "sections": [
+     "L09: Disk Scheduling",
+     "L09: Disk Scheduling Algorithms",
+     "L09: Practice Problems"
+    ],
+    "focus": [
+     "Describe FCFS, SSTF, SCAN, LOOK, and C-SCAN disk scheduling.",
+     "Which disk scheduling algorithm can cause starvation, and why?",
+     "Why does C-SCAN give more uniform wait times than SCAN?",
+     "How do N-step-SCAN and FSCAN keep the disk arm from getting stuck?"
+    ],
+    "inclass": "Trace FCFS, SSTF, SCAN, LOOK, and C-SCAN on one request queue and compare total head movement.",
+    "review_only": false
+   },
+   "activity": {
+    "name": "Head-movement traces",
+    "handout": false,
+    "summary": "FCFS, SSTF, SCAN, LOOK, C-SCAN on one queue; compare total movement."
+   },
+   "points": [
+    "Contents of a disk I/O request.",
+    "FCFS, SSTF (can starve), SCAN, LOOK, C-SCAN (more uniform waits).",
+    "N-step-SCAN and FSCAN stop arm \"stickiness\"; the deadline scheduler favors reads."
+   ],
+   "notes": [
+    "Homework 4 due Wed 2/17."
+   ],
+   "assigned": []
+  },
+  {
+   "n": 25,
+   "date": "Wed 2/17",
+   "iso": "2027-02-17",
+   "topic": "Operating System Security (1/3)",
+   "headline": "Operating System Security (1/3)",
+   "points": [
+    "Notes for this lesson are not written yet."
+   ],
+   "notes": [
+    "Homework 4 due.",
+    "Reading for Days 25&ndash;27 still needs to be written."
+   ],
+   "assigned": [],
+   "due": [
+    "Homework 4"
+   ]
+  },
+  {
+   "n": 26,
+   "date": "Fri 2/19",
+   "iso": "2027-02-19",
+   "topic": "Operating System Security (2/3)",
+   "headline": "Operating System Security (2/3)",
+   "points": [
+    "Notes for this lesson are not written yet."
+   ],
+   "assigned": []
+  },
+  {
+   "n": 27,
+   "date": "Mon 2/22",
+   "iso": "2027-02-22",
+   "topic": "Operating System Security (3/3)",
+   "headline": "Operating System Security (3/3)",
+   "points": [
+    "Notes for this lesson are not written yet."
+   ],
+   "assigned": []
+  },
+  {
+   "n": 28,
+   "date": "Wed 2/24",
+   "iso": "2027-02-24",
+   "topic": "Catch-up / Project Work",
+   "headline": "Catch-up / project work",
+   "points": [
+    "Buffer day for anything that slipped."
+   ],
+   "timeline": [
+    [
+     "2:00",
+     "Catch-up or project work time"
+    ]
+   ],
+   "assigned": []
+  },
+  {
+   "n": 29,
+   "date": "Fri 2/26",
+   "iso": "2027-02-26",
+   "topic": "Final Review",
+   "headline": "Final review",
+   "points": [
+    "Student-driven review; emphasize Lessons 05&ndash;09 and Security."
+   ],
+   "timeline": [
+    [
+     "2:00",
+     "Final review"
+    ]
+   ],
+   "notes": [
+    "Two OS Comparison Project due 11:59 PM."
+   ],
+   "assigned": [],
+   "due": [
+    "Two OS Comparison Project"
+   ]
+  },
+  {
+   "n": 30,
+   "date": "Mon 3/1",
+   "iso": "2027-03-01",
+   "topic": "Final Exam",
+   "headline": "FINAL EXAM",
+   "points": [
+    "Comprehensive. No cell phones."
+   ],
+   "timeline": [
+    [
+     "2:00",
+     "Final exam"
+    ]
+   ],
+   "notes": [
+    "Final worth 35%."
+   ],
+   "assigned": [],
+   "due": [
+    "Final"
+   ]
+  }
+ ],
+ "deadlines": [
+  {
+   "name": "Lab 01: Linux Setup and Process States",
+   "url": "https://canvas.latech.edu/courses/33873/assignments/340083",
+   "published": true,
+   "due": "2026-12-07T23:59",
+   "day": 3
+  },
+  {
+   "name": "Lab 02: /proc and Suspended Processes",
+   "url": "https://canvas.latech.edu/courses/33873/assignments/340084",
+   "published": true,
+   "due": "2026-12-09T23:59",
+   "day": 4
+  },
+  {
+   "name": "Lab 03: fork(), Zombies, and Orphans",
+   "url": "https://canvas.latech.edu/courses/33873/assignments/340085",
+   "published": true,
+   "due": "2026-12-11T23:59",
+   "day": 5
+  },
+  {
+   "name": "Homework 1",
+   "url": "https://canvas.latech.edu/courses/33873/assignments/336758",
+   "published": true,
+   "due": "2026-12-21T23:59",
+   "day": null
+  },
+  {
+   "name": "Homework 2",
+   "url": "https://canvas.latech.edu/courses/33873/assignments/336759",
+   "published": true,
+   "due": "2027-01-06T23:59",
+   "day": 10
+  },
+  {
+   "name": "Midterm",
+   "url": "https://canvas.latech.edu/courses/33873/assignments/336762",
+   "published": true,
+   "due": "2027-01-11T15:15",
+   "day": 12
+  },
+  {
+   "name": "Homework 3",
+   "url": "https://canvas.latech.edu/courses/33873/assignments/336760",
+   "published": true,
+   "due": "2027-01-13T23:59",
+   "day": 13
+  },
+  {
+   "name": "Homework 4",
+   "url": "https://canvas.latech.edu/courses/33873/assignments/336761",
+   "published": false,
+   "due": "2027-02-17T23:59",
+   "day": 25
+  },
+  {
+   "name": "Two OS Comparison Project",
+   "url": "https://canvas.latech.edu/courses/33873/assignments/336769",
+   "published": true,
+   "due": "2027-02-26T23:59",
+   "day": 29
+  },
+  {
+   "name": "Final",
+   "url": "https://canvas.latech.edu/courses/33873/assignments/336757",
+   "published": true,
+   "due": "2027-03-01T15:15",
+   "day": 30
+  }
+ ]
+};
