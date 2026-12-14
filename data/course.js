@@ -1,6 +1,6 @@
 window.DASH = {
- "built": "2026-12-14 13:12",
- "private": false,
+ "built": "2026-12-14 13:13",
+ "private": true,
  "course": {
   "name": "CSC 3453 001 — Operating Systems",
   "term": "Winter 26-27",
@@ -307,6 +307,15 @@ window.DASH = {
     "Homework 1 assigned (now due Mon 12/21).",
     "29 of 33 submitted Lab 02."
    ],
+   "keys": [
+    "Lab 02 Q1: Name/Pid/PPid/Uid = identification; State, Threads, VmRSS, context-switch counts, SigBlk = process control info (processor state = saved registers, not shown).",
+    "Q2: fds 0/1/2 &rarr; the terminal (/dev/pts/N); file tables.",
+    "Q3: no PC/registers in status; while running they live in the CPU and are saved to the PCB on a switch.",
+    "Q4: no progress while stopped; resumes where it left off (context saved).",
+    "Q5: matches: not available, may be waiting, placed by an agent (user/shell), stays until told to continue.",
+    "Q6: VmRSS unchanged &rArr; not swapped &rArr; not the textbook Suspend states.",
+    "Q7: bash &rarr; Relay &rarr; SessionLeader &rarr; init-systemd &rarr; systemd (WSL); interactive logon; system initialization."
+   ],
    "assigned": [
     "Homework 1"
    ],
@@ -412,6 +421,18 @@ window.DASH = {
    "notes": [
     "Reading 05 includes Lesson 01: The Process, The Memory Hierarchy.",
     "Lab 03 due 11:59 PM."
+   ],
+   "keys": [
+    "Q1: order varies; enforce with wait().",
+    "Q2 p1: 4 lines; P&rarr;C1, then P&rarr;C2 and C1&rarr;C3.",
+    "Q3 p2: 8 lines; 2^n.",
+    "Q4 p3: separate copies at the same virtual address (preview of virtual memory).",
+    "Q5 p4: \"AB\" twice; unflushed stdout buffer copied by fork().",
+    "Q6: child shows Z/&lt;defunct&gt;; PCB + exit status kept for the parent.",
+    "Q7: wait() reaps it; parent Blocked while child runs.",
+    "Q8: adopted by init/systemd (WSL may show its own init); someone must reap the exit status.",
+    "Q9: 7 children in a terminal (piping shows ~12 lines due to buffering).",
+    "Q10: add return 0; (or exit(0);) after the child printf."
    ],
    "assigned": [],
    "due": [
@@ -527,6 +548,16 @@ window.DASH = {
      "q": "Lesson 01: A server averages 2,000 hours between failures and 4 hours to repair. What is its availability? Retrying a failed disk read is which kind of redundancy, and would it help after a head crash?",
      "a": "A = 2000 / (2000 + 4) &asymp; <b>99.8%</b>. Retrying is <b>temporal redundancy</b>. It helps with temporary faults but <b>not</b> a head crash, which is permanent; that needs spatial redundancy (a backup disk, RAID)."
     }
+   ],
+   "keys": [
+    "Lab 04 Q1: nproc varies by laptop (often 8&ndash;16 logical cores under WSL).",
+    "Q2: times drop as threads increase up to about nproc; speedup is less than the thread count (e.g. ~2.5&times; with 4 threads in testing).",
+    "Q3: stops improving around nproc. Extra threads have no free core, so they just take turns (concurrency, not parallelism), plus creation overhead. Hyperthreaded \"cores\" give less than a full core.",
+    "Q4: same PID on every row (one process owns the resources); different LWP (thread IDs) and often different PSR (cores). Threads share the address space, globals, open files; each has its own stack, registers, PC and is scheduled separately.",
+    "Q5: user &gt; real (about 3&times; real with 4 threads in testing): CPU time from several cores added up, so the threads really ran at the same time.",
+    "Q6: pinned to one core it takes about as long as 1 thread (3.7 s vs 3.6 s in testing, vs 1.45 s on all cores). Concurrent but not parallel.",
+    "Q7: thread 0 (smallest numbers) finishes first, the last thread last. is_prime tries divisors up to &radic;n, so bigger numbers cost more per check.",
+    "Q8: stride usually finishes a bit faster and all threads finish together (balanced work). Total time = slowest thread, which is the balance challenge."
    ],
    "assigned": [],
    "due": [

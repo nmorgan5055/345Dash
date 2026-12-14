@@ -27,5 +27,5 @@ cd ../345Dash && git add -A && git commit -m "Rebuild dashboard" && git push
 
 ## Privacy
 
-This site is public. The build never includes the Canvas API token, student names, grades, or answer keys.
-A private copy **with** lab answer keys is written to `CSC3453_001/dashboard_private/` on the Mac and is not part of this repo.
+This site includes lab answer keys and practice-question answers for the instructor. It never includes the Canvas API token,
+student names, or grades. The link is not shared with students (pages are marked `noindex`).
