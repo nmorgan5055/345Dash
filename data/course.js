@@ -1,5 +1,5 @@
 window.DASH = {
- "built": "2026-12-14 13:13",
+ "built": "2026-12-14 13:23",
  "private": true,
  "course": {
   "name": "CSC 3453 001 — Operating Systems",
@@ -482,12 +482,12 @@ window.DASH = {
    "lab_page": {
     "title": "Lab 04 (Mon 12/14): Thread Speedup on a Multicore Machine",
     "url": "https://canvas.latech.edu/courses/33873/pages/lab-04-mon-12-slash-14-thread-speedup-on-a-multicore-machine",
-    "published": false
+    "published": true
    },
    "lab_assignment": {
     "name": "Lab 04: Thread Speedup",
     "url": "https://canvas.latech.edu/courses/33873/assignments/342111",
-    "published": false,
+    "published": true,
     "due": "2026-12-14T23:59"
    },
    "activity": {
@@ -1471,7 +1471,7 @@ window.DASH = {
   {
    "name": "Lab 04: Thread Speedup",
    "url": "https://canvas.latech.edu/courses/33873/assignments/342111",
-   "published": false,
+   "published": true,
    "due": "2026-12-14T23:59",
    "day": 6
   },
