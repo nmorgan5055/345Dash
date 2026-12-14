@@ -153,6 +153,12 @@
         ${d.debrief ? `<h2 style="margin-top:14px">From the last lab</h2><ul>${d.debrief.map((p) => `<li>${html(p)}</li>`).join('')}</ul>` : ''}</section>`);
     }
 
+    // Practice questions
+    if (d.practice) {
+      cards.push(`<section class="card wide practice"><h2>Practice questions <span class="count">${d.practice.length} · tap to show answer</span></h2>
+        <ol>${d.practice.map((p) => `<li><div>${html(p.q)}</div><details><summary>Answer</summary><div class="ans">${html(p.a)}</div></details></li>`).join('')}</ol></section>`);
+    }
+
     // Reading
     if (d.reading) {
       const r = d.reading;

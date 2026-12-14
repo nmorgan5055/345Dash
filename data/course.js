@@ -1,5 +1,5 @@
 window.DASH = {
- "built": "2026-12-14 12:39",
+ "built": "2026-12-14 13:11",
  "private": false,
  "course": {
   "name": "CSC 3453 001 — Operating Systems",
@@ -490,13 +490,43 @@ window.DASH = {
     "<b>Lesson 01:</b> CIA triad; fairness / differential responsiveness / efficiency; availability = MTTF/(MTTF+MTTR); permanent vs transient vs intermittent faults; spatial / temporal / information redundancy."
    ],
    "debrief": [
-    "Lab 03: expect p4 (printf buffering) to be the most-missed prediction.",
-    "Check that students found the one-line fix for three.c; it is the HW1 pattern."
+    "Process trees were the weak spot: several drew each fork as splitting into <i>two new</i> children (4 processes drawn as 7 boxes). Redraw with the parent staying on its own line; each fork adds one child.",
+    "One student wrote n &times; 2 instead of 2<sup>n</sup>.",
+    "p3: most explained the <code>if (pid == 0)</code> branch but not why the addresses match. Add: separate virtual address spaces.",
+    "\"Who is Relay?\" On WSL the per-session init (Relay) adopts orphans; on plain Linux it is PID 1 or the nearest subreaper.",
+    "One student ran p1 thousands of times and occasionally saw the child first: good story for \"the scheduler decides.\"",
+    "Fix for three.c: <code>break;</code> is as valid as <code>return 0;</code> (<code>exit(0)</code> also needs <code>&lt;stdlib.h&gt;</code>). Changing the loop to <code>i &lt; 2</code> is not the fix."
    ],
    "notes": [
     "Reading Check 06 is 7 minutes, 5 questions (2 on Lesson 01).",
     "Reading 06 is long (~45 min) because it finishes Lesson 01.",
     "Lab 04 due 11:59 PM."
+   ],
+   "practice": [
+    {
+     "q": "A computer has 16 GB of memory. The OS uses 4 GB and each process needs 3 GB. Processes wait for I/O 75% of the time. What is the CPU utilization? What if memory doubles to 32 GB?",
+     "a": "16 GB: (16 &minus; 4)/3 = 4 processes &rArr; 1 &minus; 0.75<sup>4</sup> &asymp; 1 &minus; 0.316 = <b>68%</b>. 32 GB: (32 &minus; 4)/3 = 9 processes &rArr; 1 &minus; 0.75<sup>9</sup> &asymp; 1 &minus; 0.075 = <b>92.5%</b>. Doubling memory helped a lot here, but each extra process helps less than the last."
+    },
+    {
+     "q": "Your laptop has 8 cores. The prime counter takes 12 s with 1 thread and 2 s with 8 threads. What is the speedup, and why isn't it 8?",
+     "a": "Speedup = 12 / 2 = <b>6&times;</b>. The run is only as fast as its slowest thread (block split = uneven work), there is serial work (creating/joining threads, adding up counts), and other processes share the cores. That is the balance challenge plus Amdahl&rsquo;s Law."
+    },
+    {
+     "q": "In the lab each thread counted into its own struct. What could go wrong if all threads did <code>total += is_prime(n)</code> on one shared variable?",
+     "a": "A race condition: <code>total += &hellip;</code> is load, add, store, so two threads can read the same old value and one update is lost. The total would come out too small and change from run to run. Fixing that needs synchronization (Concurrency lesson, Jan 20)."
+    },
+    {
+     "q": "Concurrent, parallel, both, or neither? (a) 4 threads pinned to core 0 (b) 4 threads on 4 cores (c) one single-threaded program on a 16-core laptop",
+     "a": "(a) <b>concurrent only</b>: they take turns on one core. (b) <b>both</b>. (c) <b>neither</b> within that program: there is only one stream of execution."
+    },
+    {
+     "q": "Which of these do threads in the same process share? Stack, global variables, program counter, open files, registers.",
+     "a": "Shared: <b>global variables, open files</b> (and the code). Each thread has its own <b>stack, program counter, registers</b>."
+    },
+    {
+     "q": "Lesson 01: A server averages 2,000 hours between failures and 4 hours to repair. What is its availability? Retrying a failed disk read is which kind of redundancy, and would it help after a head crash?",
+     "a": "A = 2000 / (2000 + 4) &asymp; <b>99.8%</b>. Retrying is <b>temporal redundancy</b>. It helps with temporary faults but <b>not</b> a head crash, which is permanent; that needs spatial redundancy (a backup disk, RAID)."
+    }
    ],
    "assigned": [],
    "due": [
