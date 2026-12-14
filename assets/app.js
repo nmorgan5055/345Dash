@@ -155,7 +155,8 @@
 
     // Practice questions
     if (d.practice) {
-      cards.push(`<section class="card wide practice"><h2>Practice questions <span class="count">${d.practice.length} · tap to show answer</span></h2>
+      cards.push(`<section class="card wide practice"><h2>Practice questions <span class="count">${d.practice.length} · tap an answer, or</span>
+        <button class="mini-btn" id="toggle-answers">Show all answers</button></h2>
         <ol>${d.practice.map((p) => `<li><div>${html(p.q)}</div><details><summary>Answer</summary><div class="ans">${html(p.a)}</div></details></li>`).join('')}</ol></section>`);
     }
 
@@ -194,6 +195,11 @@
 
     $('day-body').innerHTML = cards.join('');
 
+    const ta_btn = $('toggle-answers');
+    if (ta_btn) ta_btn.onclick = () => {
+      const all = document.querySelectorAll('.practice details'); const open = ![...all].every((x) => x.open);
+      all.forEach((x) => { x.open = open; }); ta_btn.textContent = open ? 'Hide all answers' : 'Show all answers';
+    };
     document.querySelectorAll('.checklist input').forEach((cb) => cb.addEventListener('change', () => {
       const s = store.get(`check:${d.n}`, {}); s[cb.dataset.k] = cb.checked; store.set(`check:${d.n}`, s);
     }));

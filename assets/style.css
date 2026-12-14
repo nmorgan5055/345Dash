@@ -125,3 +125,5 @@ textarea { width: 100%; min-height: 110px; border: 1px solid var(--line); border
   .topbar, .sidebar, .rail, .nav-btn, .foot, .notes-card { display: none !important; }
   .layout { display: block; padding: 0; } .card { box-shadow: none; break-inside: avoid; }
 }
+
+.mini-btn { margin-left: auto; font: inherit; font-size: .78rem; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--brand); background: transparent; color: var(--brand); cursor: pointer; }
