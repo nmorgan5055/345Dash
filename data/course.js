@@ -1,5 +1,5 @@
 window.DASH = {
- "built": "2026-12-11 15:41",
+ "built": "2026-12-14 12:39",
  "private": false,
  "course": {
   "name": "CSC 3453 001 — Operating Systems",
@@ -446,7 +446,7 @@ window.DASH = {
      "Which states does a thread have, and why does a thread usually not have a Suspend state?",
      "From Lesson 01: Define the three parts of the CIA triad. A system has an MTTF of 500 hours and an MTTR of 5 hours; what is its availability?"
     ],
-    "inclass": "Measure speedup: run the same CPU-bound job with 1, 2, 4, and 8 threads and explain the numbers you get.",
+    "inclass": "<b>Lab 04:</b> measure speedup by running the same CPU-bound job with 1, 2, 4, and 8 threads, then force it onto one core to see concurrency without parallelism. <b>Bring your laptop.</b>",
     "review_only": false
    },
    "check": {
@@ -458,10 +458,28 @@ window.DASH = {
     "opens": "2026-12-14T14:00",
     "minutes": 7
    },
+   "lab_page": {
+    "title": "Lab 04 (Mon 12/14): Thread Speedup on a Multicore Machine",
+    "url": "https://canvas.latech.edu/courses/33873/pages/lab-04-mon-12-slash-14-thread-speedup-on-a-multicore-machine",
+    "published": false
+   },
+   "lab_assignment": {
+    "name": "Lab 04: Thread Speedup",
+    "url": "https://canvas.latech.edu/courses/33873/assignments/342111",
+    "published": false,
+    "due": "2026-12-14T23:59"
+   },
    "activity": {
-    "name": "Thread speedup measurement",
-    "handout": false,
-    "summary": "Run the same CPU-bound job with 1, 2, 4, and 8 threads and explain the speedup (or lack of it)."
+    "name": "Lab 04: Thread Speedup on a Multicore Machine",
+    "handout": true,
+    "summary": "Prime-counting program (code provided) run with 1/2/4/8/nproc threads; ps -L; real vs user time; taskset onto one core; block vs stride balance.",
+    "parts": [
+     "A: nproc, compile (expect 1857859 primes)",
+     "B: speedup table",
+     "C: ps -L threads; time real vs user",
+     "D: taskset -c 0 (concurrency, not parallelism)",
+     "E: block vs stride split (balance)"
+    ]
    },
    "points": [
     "<b>CPU utilization = 1 &minus; p<sup>n</sup>:</b> 8 GB example (p = 0.8): 3 processes 48.8%, 7 &rarr; 79%, 11 &rarr; 91.4%. Diminishing returns.",
@@ -478,9 +496,12 @@ window.DASH = {
    "notes": [
     "Reading Check 06 is 7 minutes, 5 questions (2 on Lesson 01).",
     "Reading 06 is long (~45 min) because it finishes Lesson 01.",
-    "Lab handout for today is not written yet."
+    "Lab 04 due 11:59 PM."
    ],
-   "assigned": []
+   "assigned": [],
+   "due": [
+    "Lab 04: Thread Speedup"
+   ]
   },
   {
    "n": 7,
@@ -1385,6 +1406,13 @@ window.DASH = {
    "published": true,
    "due": "2026-12-11T23:59",
    "day": 5
+  },
+  {
+   "name": "Lab 04: Thread Speedup",
+   "url": "https://canvas.latech.edu/courses/33873/assignments/342111",
+   "published": false,
+   "due": "2026-12-14T23:59",
+   "day": 6
   },
   {
    "name": "Homework 1",
