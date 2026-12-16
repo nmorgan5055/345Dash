@@ -1,5 +1,5 @@
 window.DASH = {
- "built": "2026-12-14 13:23",
+ "built": "2026-12-16 12:28",
  "private": true,
  "course": {
   "name": "CSC 3453 001 — Operating Systems",
@@ -68,9 +68,9 @@ window.DASH = {
  ],
  "open_items": [
   "Missed-reading-check policy (drop lowest N?) not decided.",
-  "Reading checks for Day 9 onward not created.",
-  "Lab handouts for Day 6 onward not written.",
-  "OS Security notes (Days 25–27) not written.",
+  "Reading checks after Reading 08 (Day 10 onward) not created.",
+  "Lab handouts after Lab 04 not written.",
+  "OS Security notes (Days 26–27) not written.",
   "Exams are still 60% of the grade; revisit next quarter."
  ],
  "breaks": [
@@ -568,13 +568,30 @@ window.DASH = {
    "n": 7,
    "date": "Wed 12/16",
    "iso": "2026-12-16",
+   "topic": "No class (canceled)",
+   "headline": "No class (canceled)",
+   "points": [
+    "Class canceled. Reading 07, Reading Check 07, and the pthreads activity moved to Fri 12/18; every later topic moved one class."
+   ],
+   "timeline": [
+    [
+     "2:00",
+     "No class"
+    ]
+   ],
+   "assigned": []
+  },
+  {
+   "n": 8,
+   "date": "Fri 12/18",
+   "iso": "2026-12-18",
    "topic": "Thread Implementations and Pthreads",
    "headline": "Thread implementations and Pthreads",
    "reading": {
     "page": {
-     "title": "Reading 07 (Wed 12/16): Thread Implementations and Pthreads",
-     "url": "https://canvas.latech.edu/courses/33873/pages/reading-07-wed-12-slash-16-thread-implementations-and-pthreads",
-     "published": false
+     "title": "Reading 07 (Fri 12/18): Thread Implementations and Pthreads",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-07-fri-12-slash-18-thread-implementations-and-pthreads",
+     "published": true
     },
     "minutes": 30,
     "sections": [
@@ -593,12 +610,12 @@ window.DASH = {
     "review_only": false
    },
    "check": {
-    "name": "Reading Check 07 (Wed 12/16)",
+    "name": "Reading Check 07 (Fri 12/18)",
     "url": "https://canvas.latech.edu/courses/33873/assignments/340089",
     "published": false,
-    "due": "2026-12-16T14:05",
+    "due": "2026-12-18T14:05",
     "questions": 3,
-    "opens": "2026-12-16T14:00",
+    "opens": "2026-12-18T14:00",
     "minutes": 5
    },
    "activity": {
@@ -615,7 +632,10 @@ window.DASH = {
     "fork() in a multithreaded process copies only the calling thread; locks held by other threads stay locked."
    ],
    "notes": [
+    "Moved from Wed 12/16.",
     "Homework 2 assigned.",
+    "Last class before break.",
+    "Remind: Homework 1 due Mon 12/21 at 11:59 PM.",
     "Lab handout for today is not written yet."
    ],
    "assigned": [
@@ -623,15 +643,15 @@ window.DASH = {
    ]
   },
   {
-   "n": 8,
-   "date": "Fri 12/18",
-   "iso": "2026-12-18",
+   "n": 9,
+   "date": "Mon 1/4",
+   "iso": "2027-01-04",
    "topic": "Scheduling Basics and FCFS",
    "headline": "Scheduling basics and FCFS",
    "reading": {
     "page": {
-     "title": "Reading 08 (Fri 12/18): Scheduling Basics and FCFS",
-     "url": "https://canvas.latech.edu/courses/33873/pages/reading-08-fri-12-slash-18-scheduling-basics-and-fcfs",
+     "title": "Reading 08 (Mon 1/4): Scheduling Basics and FCFS",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-08-mon-1-slash-4-scheduling-basics-and-fcfs",
      "published": false
     },
     "minutes": 30,
@@ -651,12 +671,12 @@ window.DASH = {
     "review_only": false
    },
    "check": {
-    "name": "Reading Check 08 (Fri 12/18)",
+    "name": "Reading Check 08 (Mon 1/4)",
     "url": "https://canvas.latech.edu/courses/33873/assignments/340090",
     "published": false,
-    "due": "2026-12-18T14:05",
+    "due": "2027-01-04T14:05",
     "questions": 3,
-    "opens": "2026-12-18T14:00",
+    "opens": "2027-01-04T14:00",
     "minutes": 5
    },
    "activity": {
@@ -672,22 +692,22 @@ window.DASH = {
     "<b>FCFS:</b> order P1(24), P2(3), P3(3) &rArr; avg wait 17; reorder &rArr; 3. The convoy effect."
    ],
    "notes": [
-    "Last class before break.",
-    "Remind: Homework 1 due Mon 12/21 at 11:59 PM.",
+    "First class after break.",
+    "Reading checks for Day 10 onward are not created yet.",
     "Lab handout for today is not written yet."
    ],
    "assigned": []
   },
   {
-   "n": 9,
-   "date": "Mon 1/4",
-   "iso": "2027-01-04",
+   "n": 10,
+   "date": "Wed 1/6",
+   "iso": "2027-01-06",
    "topic": "SJF, SRTF, and Round Robin",
    "headline": "SJF, SRTF, Round Robin",
    "reading": {
     "page": {
-     "title": "Reading 09 (Mon 1/4): SJF, SRTF, and Round Robin",
-     "url": "https://canvas.latech.edu/courses/33873/pages/reading-09-mon-1-slash-4-sjf-srtf-and-round-robin",
+     "title": "Reading 09 (Wed 1/6): SJF, SRTF, and Round Robin",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-09-wed-1-slash-6-sjf-srtf-and-round-robin",
      "published": false
     },
     "minutes": 15,
@@ -710,26 +730,23 @@ window.DASH = {
     "summary": "Compare metrics; vary the RR quantum."
    },
    "points": [
-    "Start with a 10-minute recap of FCFS and the metrics (after the break).",
+    "Start with a 5-minute recap of FCFS and the metrics from Monday.",
     "SJF is optimal for average waiting time but needs the next burst length: exponential averaging &tau;<sub>n+1</sub> = &alpha;t<sub>n</sub> + (1&minus;&alpha;)&tau;<sub>n</sub>.",
     "SRTF = preemptive SJF.",
     "Round Robin: max wait (n&minus;1)q; large q &rarr; FCFS, tiny q &rarr; switching overhead."
    ],
-   "notes": [
-    "Reading checks for Day 9 onward are not created yet."
-   ],
    "assigned": []
   },
   {
-   "n": 10,
-   "date": "Wed 1/6",
-   "iso": "2027-01-06",
+   "n": 11,
+   "date": "Fri 1/8",
+   "iso": "2027-01-08",
    "topic": "Priority, Multilevel Queues, and Practice",
    "headline": "Priority, multilevel queues, practice",
    "reading": {
     "page": {
-     "title": "Reading 10 (Wed 1/6): Priority, Multilevel Queues, and Practice",
-     "url": "https://canvas.latech.edu/courses/33873/pages/reading-10-wed-1-slash-6-priority-multilevel-queues-and-practice",
+     "title": "Reading 10 (Fri 1/8): Priority, Multilevel Queues, and Practice",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-10-fri-1-slash-8-priority-multilevel-queues-and-practice",
      "published": false
     },
     "minutes": 25,
@@ -767,15 +784,15 @@ window.DASH = {
    ]
   },
   {
-   "n": 11,
-   "date": "Fri 1/8",
-   "iso": "2027-01-08",
+   "n": 12,
+   "date": "Mon 1/11",
+   "iso": "2027-01-11",
    "topic": "Midterm Review",
    "headline": "Midterm review (Lessons 01&ndash;04)",
    "reading": {
     "page": {
-     "title": "Reading 11 (Fri 1/8): Midterm Review",
-     "url": "https://canvas.latech.edu/courses/33873/pages/reading-11-fri-1-slash-8-midterm-review",
+     "title": "Reading 11 (Mon 1/11): Midterm Review",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-11-mon-1-slash-11-midterm-review",
      "published": false
     },
     "minutes": 60,
@@ -820,9 +837,9 @@ window.DASH = {
    "assigned": []
   },
   {
-   "n": 12,
-   "date": "Mon 1/11",
-   "iso": "2027-01-11",
+   "n": 13,
+   "date": "Wed 1/13",
+   "iso": "2027-01-13",
    "topic": "Midterm Exam",
    "headline": "MIDTERM EXAM",
    "points": [
@@ -843,15 +860,15 @@ window.DASH = {
    ]
   },
   {
-   "n": 13,
-   "date": "Wed 1/13",
-   "iso": "2027-01-13",
+   "n": 14,
+   "date": "Fri 1/15",
+   "iso": "2027-01-15",
    "topic": "Multiprocessor Systems and Processor Assignment",
    "headline": "Multiprocessor systems and processor assignment",
    "reading": {
     "page": {
-     "title": "Reading 13 (Wed 1/13): Multiprocessor Systems and Processor Assignment",
-     "url": "https://canvas.latech.edu/courses/33873/pages/reading-13-wed-1-slash-13-multiprocessor-systems-and-processor-assignment",
+     "title": "Reading 13 (Fri 1/15): Multiprocessor Systems and Processor Assignment",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-13-fri-1-slash-15-multiprocessor-systems-and-processor-assignment",
      "published": false
     },
     "minutes": 25,
@@ -889,15 +906,15 @@ window.DASH = {
    ]
   },
   {
-   "n": 14,
-   "date": "Fri 1/15",
-   "iso": "2027-01-15",
+   "n": 15,
+   "date": "Wed 1/20",
+   "iso": "2027-01-20",
    "topic": "Multiprocessor Process and Thread Scheduling",
    "headline": "Multiprocessor process and thread scheduling",
    "reading": {
     "page": {
-     "title": "Reading 14 (Fri 1/15): Multiprocessor Process and Thread Scheduling",
-     "url": "https://canvas.latech.edu/courses/33873/pages/reading-14-fri-1-slash-15-multiprocessor-process-and-thread-scheduling",
+     "title": "Reading 14 (Wed 1/20): Multiprocessor Process and Thread Scheduling",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-14-wed-1-slash-20-multiprocessor-process-and-thread-scheduling",
      "published": false
     },
     "minutes": 25,
@@ -925,18 +942,21 @@ window.DASH = {
     "Four approaches: load sharing, gang scheduling, dedicated processor assignment, dynamic scheduling.",
     "Load sharing pros/cons and its three versions; uniform vs weighted gang scheduling."
    ],
+   "notes": [
+    "First class after MLK Day (no class Mon 1/18)."
+   ],
    "assigned": []
   },
   {
-   "n": 15,
-   "date": "Wed 1/20",
-   "iso": "2027-01-20",
+   "n": 16,
+   "date": "Fri 1/22",
+   "iso": "2027-01-22",
    "topic": "Race Conditions and the Critical Section Problem",
    "headline": "Race conditions and the critical-section problem",
    "reading": {
     "page": {
-     "title": "Reading 15 (Wed 1/20): Race Conditions and the Critical Section Problem",
-     "url": "https://canvas.latech.edu/courses/33873/pages/reading-15-wed-1-slash-20-race-conditions-and-the-critical-section-problem",
+     "title": "Reading 15 (Fri 1/22): Race Conditions and the Critical Section Problem",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-15-fri-1-slash-22-race-conditions-and-the-critical-section-problem",
      "published": false
     },
     "minutes": 25,
@@ -965,21 +985,18 @@ window.DASH = {
     "Atomic operation, critical section, mutual exclusion, deadlock, livelock, starvation.",
     "Entry / critical / exit / remainder sections; requirements: mutual exclusion, progress, bounded waiting."
    ],
-   "notes": [
-    "No class Mon 1/18 (MLK Day)."
-   ],
    "assigned": []
   },
   {
-   "n": 16,
-   "date": "Fri 1/22",
-   "iso": "2027-01-22",
+   "n": 17,
+   "date": "Mon 1/25",
+   "iso": "2027-01-25",
    "topic": "Peterson's Algorithm and Hardware Support",
    "headline": "Peterson's algorithm and hardware support",
    "reading": {
     "page": {
-     "title": "Reading 16 (Fri 1/22): Peterson's Algorithm and Hardware Support",
-     "url": "https://canvas.latech.edu/courses/33873/pages/reading-16-fri-1-slash-22-petersons-algorithm-and-hardware-support",
+     "title": "Reading 16 (Mon 1/25): Peterson's Algorithm and Hardware Support",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-16-mon-1-slash-25-petersons-algorithm-and-hardware-support",
      "published": false
     },
     "minutes": 25,
@@ -1011,15 +1028,15 @@ window.DASH = {
    "assigned": []
   },
   {
-   "n": 17,
-   "date": "Mon 1/25",
-   "iso": "2027-01-25",
+   "n": 18,
+   "date": "Wed 1/27",
+   "iso": "2027-01-27",
    "topic": "Mutexes, Semaphores, and Monitors",
    "headline": "Mutexes, semaphores, monitors",
    "reading": {
     "page": {
-     "title": "Reading 17 (Mon 1/25): Mutexes, Semaphores, and Monitors",
-     "url": "https://canvas.latech.edu/courses/33873/pages/reading-17-mon-1-slash-25-mutexes-semaphores-and-monitors",
+     "title": "Reading 17 (Wed 1/27): Mutexes, Semaphores, and Monitors",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-17-wed-1-slash-27-mutexes-semaphores-and-monitors",
      "published": false
     },
     "minutes": 25,
@@ -1034,7 +1051,7 @@ window.DASH = {
      "If a semaphore's count is &minus;3, what does that tell you?",
      "Show how a semaphore initialized to 0 can force S1 in one thread to run before S2 in another."
     ],
-    "inclass": "Fix the race condition from Day 15 with a mutex, then build a producer&ndash;consumer buffer with semaphores.",
+    "inclass": "Fix the race condition from the Reading 15 lab with a mutex, then build a producer&ndash;consumer buffer with semaphores.",
     "review_only": false
    },
    "activity": {
@@ -1051,15 +1068,15 @@ window.DASH = {
    "assigned": []
   },
   {
-   "n": 18,
-   "date": "Wed 1/27",
-   "iso": "2027-01-27",
+   "n": 19,
+   "date": "Fri 1/29",
+   "iso": "2027-01-29",
    "topic": "Deadlock Conditions and Resource Allocation Graphs",
    "headline": "Deadlock conditions and resource allocation graphs",
    "reading": {
     "page": {
-     "title": "Reading 18 (Wed 1/27): Deadlock Conditions and Resource Allocation Graphs",
-     "url": "https://canvas.latech.edu/courses/33873/pages/reading-18-wed-1-slash-27-deadlock-conditions-and-resource-allocation-graphs",
+     "title": "Reading 18 (Fri 1/29): Deadlock Conditions and Resource Allocation Graphs",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-18-fri-1-slash-29-deadlock-conditions-and-resource-allocation-graphs",
      "published": false
     },
     "minutes": 30,
@@ -1093,15 +1110,15 @@ window.DASH = {
    "assigned": []
   },
   {
-   "n": 19,
-   "date": "Fri 1/29",
-   "iso": "2027-01-29",
+   "n": 20,
+   "date": "Mon 2/1",
+   "iso": "2027-02-01",
    "topic": "Prevention, the Banker's Algorithm, and Detection",
    "headline": "Prevention, the Banker's algorithm, detection",
    "reading": {
     "page": {
-     "title": "Reading 19 (Fri 1/29): Prevention, the Banker's Algorithm, and Detection",
-     "url": "https://canvas.latech.edu/courses/33873/pages/reading-19-fri-1-slash-29-prevention-the-bankers-algorithm-and-detection",
+     "title": "Reading 19 (Mon 2/1): Prevention, the Banker's Algorithm, and Detection",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-19-mon-2-slash-1-prevention-the-bankers-algorithm-and-detection",
      "published": false
     },
     "minutes": 40,
@@ -1134,15 +1151,15 @@ window.DASH = {
    "assigned": []
   },
   {
-   "n": 20,
-   "date": "Mon 2/1",
-   "iso": "2027-02-01",
+   "n": 21,
+   "date": "Wed 2/3",
+   "iso": "2027-02-03",
    "topic": "Memory Management Requirements and Fragmentation",
    "headline": "Memory management requirements and fragmentation",
    "reading": {
     "page": {
-     "title": "Reading 20 (Mon 2/1): Memory Management Requirements and Fragmentation",
-     "url": "https://canvas.latech.edu/courses/33873/pages/reading-20-mon-2-slash-1-memory-management-requirements-and-fragmentation",
+     "title": "Reading 20 (Wed 2/3): Memory Management Requirements and Fragmentation",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-20-wed-2-slash-3-memory-management-requirements-and-fragmentation",
      "published": false
     },
     "minutes": 25,
@@ -1172,15 +1189,15 @@ window.DASH = {
    "assigned": []
   },
   {
-   "n": 21,
-   "date": "Wed 2/3",
-   "iso": "2027-02-03",
+   "n": 22,
+   "date": "Fri 2/5",
+   "iso": "2027-02-05",
    "topic": "Partitioning and the Buddy System",
    "headline": "Partitioning and the buddy system",
    "reading": {
     "page": {
-     "title": "Reading 21 (Wed 2/3): Partitioning and the Buddy System",
-     "url": "https://canvas.latech.edu/courses/33873/pages/reading-21-wed-2-slash-3-partitioning-and-the-buddy-system",
+     "title": "Reading 21 (Fri 2/5): Partitioning and the Buddy System",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-21-fri-2-slash-5-partitioning-and-the-buddy-system",
      "published": false
     },
     "minutes": 15,
@@ -1208,22 +1225,24 @@ window.DASH = {
     "Buddy system: split to allocate, coalesce buddies on free."
    ],
    "notes": [
-    "Homework 4 assigned."
+    "Homework 4 assigned.",
+    "Last day to drop with a W.",
+    "Mardi Gras break next (Feb 8&ndash;10)."
    ],
    "assigned": [
     "Homework 4"
    ]
   },
   {
-   "n": 22,
-   "date": "Fri 2/5",
-   "iso": "2027-02-05",
+   "n": 23,
+   "date": "Fri 2/12",
+   "iso": "2027-02-12",
    "topic": "Paging, Segmentation, and Virtual Memory",
    "headline": "Paging, segmentation, virtual memory",
    "reading": {
     "page": {
-     "title": "Reading 22 (Fri 2/5): Paging, Segmentation, and Virtual Memory",
-     "url": "https://canvas.latech.edu/courses/33873/pages/reading-22-fri-2-slash-5-paging-segmentation-and-virtual-memory",
+     "title": "Reading 22 (Fri 2/12): Paging, Segmentation, and Virtual Memory",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-22-fri-2-slash-12-paging-segmentation-and-virtual-memory",
      "published": false
     },
     "minutes": 40,
@@ -1254,21 +1273,20 @@ window.DASH = {
     "Virtual memory benefits; the MMU; demand paging and page faults."
    ],
    "notes": [
-    "Last day to drop with a W.",
-    "Mardi Gras break next (Feb 8&ndash;10)."
+    "First class after Mardi Gras."
    ],
    "assigned": []
   },
   {
-   "n": 23,
-   "date": "Fri 2/12",
-   "iso": "2027-02-12",
+   "n": 24,
+   "date": "Mon 2/15",
+   "iso": "2027-02-15",
    "topic": "Disks, Disk Performance, and SSDs",
    "headline": "Disks, disk performance, SSDs",
    "reading": {
     "page": {
-     "title": "Reading 23 (Fri 2/12): Disks, Disk Performance, and SSDs",
-     "url": "https://canvas.latech.edu/courses/33873/pages/reading-23-fri-2-slash-12-disks-disk-performance-and-ssds",
+     "title": "Reading 23 (Mon 2/15): Disks, Disk Performance, and SSDs",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-23-mon-2-slash-15-disks-disk-performance-and-ssds",
      "published": false
     },
     "minutes": 30,
@@ -1301,15 +1319,15 @@ window.DASH = {
    "assigned": []
   },
   {
-   "n": 24,
-   "date": "Mon 2/15",
-   "iso": "2027-02-15",
+   "n": 25,
+   "date": "Wed 2/17",
+   "iso": "2027-02-17",
    "topic": "Disk Scheduling",
    "headline": "Disk scheduling",
    "reading": {
     "page": {
-     "title": "Reading 24 (Mon 2/15): Disk Scheduling",
-     "url": "https://canvas.latech.edu/courses/33873/pages/reading-24-mon-2-slash-15-disk-scheduling",
+     "title": "Reading 24 (Wed 2/17): Disk Scheduling",
+     "url": "https://canvas.latech.edu/courses/33873/pages/reading-24-wed-2-slash-17-disk-scheduling",
      "published": false
     },
     "minutes": 30,
@@ -1338,22 +1356,22 @@ window.DASH = {
     "N-step-SCAN and FSCAN stop arm \"stickiness\"; the deadline scheduler favors reads."
    ],
    "notes": [
-    "Homework 4 due Wed 2/17."
+    "Homework 4 due Fri 2/19."
    ],
    "assigned": []
   },
   {
-   "n": 25,
-   "date": "Wed 2/17",
-   "iso": "2027-02-17",
-   "topic": "Operating System Security (1/3)",
-   "headline": "Operating System Security (1/3)",
+   "n": 26,
+   "date": "Fri 2/19",
+   "iso": "2027-02-19",
+   "topic": "Operating System Security (1/2)",
+   "headline": "Operating System Security (1/2)",
    "points": [
     "Notes for this lesson are not written yet."
    ],
    "notes": [
     "Homework 4 due.",
-    "Reading for Days 25&ndash;27 still needs to be written."
+    "Reading for Days 26&ndash;27 still needs to be written."
    ],
    "assigned": [],
    "due": [
@@ -1361,22 +1379,11 @@ window.DASH = {
    ]
   },
   {
-   "n": 26,
-   "date": "Fri 2/19",
-   "iso": "2027-02-19",
-   "topic": "Operating System Security (2/3)",
-   "headline": "Operating System Security (2/3)",
-   "points": [
-    "Notes for this lesson are not written yet."
-   ],
-   "assigned": []
-  },
-  {
    "n": 27,
    "date": "Mon 2/22",
    "iso": "2027-02-22",
-   "topic": "Operating System Security (3/3)",
-   "headline": "Operating System Security (3/3)",
+   "topic": "Operating System Security (2/2)",
+   "headline": "Operating System Security (2/2)",
    "points": [
     "Notes for this lesson are not written yet."
    ],
@@ -1486,29 +1493,29 @@ window.DASH = {
    "name": "Homework 2",
    "url": "https://canvas.latech.edu/courses/33873/assignments/336759",
    "published": true,
-   "due": "2027-01-06T23:59",
-   "day": 10
+   "due": "2027-01-08T23:59",
+   "day": 11
   },
   {
    "name": "Midterm",
    "url": "https://canvas.latech.edu/courses/33873/assignments/336762",
    "published": true,
-   "due": "2027-01-11T15:15",
-   "day": 12
+   "due": "2027-01-13T15:15",
+   "day": 13
   },
   {
    "name": "Homework 3",
    "url": "https://canvas.latech.edu/courses/33873/assignments/336760",
    "published": true,
-   "due": "2027-01-13T23:59",
-   "day": 13
+   "due": "2027-01-15T23:59",
+   "day": 14
   },
   {
    "name": "Homework 4",
    "url": "https://canvas.latech.edu/courses/33873/assignments/336761",
    "published": false,
-   "due": "2027-02-17T23:59",
-   "day": 25
+   "due": "2027-02-19T23:59",
+   "day": 26
   },
   {
    "name": "Two OS Comparison Project",
