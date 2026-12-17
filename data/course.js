@@ -1,5 +1,5 @@
 window.DASH = {
- "built": "2026-12-16 12:28",
+ "built": "2026-12-17 17:32",
  "private": true,
  "course": {
   "name": "CSC 3453 001 — Operating Systems",
@@ -213,6 +213,16 @@ window.DASH = {
    ],
    "notes": [
     "30 of 33 submitted Lab 01."
+   ],
+   "keys": [
+    "Lab 01 Q1: first line of gcc --version (version varies by Ubuntu release).",
+    "Q2: process identification. The PPID of ps is the PID of bash (the shell forked it).",
+    "Q3: bash shows S (sleeping) = Blocked; it is waiting for its child (ps) to finish.",
+    "Q4: R while computing, S while waiting. Ready&rarr;Running (Dispatch), Running&rarr;Blocked (Event wait: sleep()), Blocked&rarr;Ready (Event occurs: timer), Running&rarr;Exit (Release); New&rarr;Ready (Admit) at start.",
+    "Q5: no. TIME is CPU time; a blocked process uses no CPU, so it stays flat while sleeping.",
+    "Q6: no. About 50% each means they take turns: Running&rarr;Ready (Timeout, timer interrupt/preemption) and Ready&rarr;Running (Dispatch).",
+    "Q7: Ready and Running. They switch many times a second, so the difference is stale instantly; both mean \"wants the CPU, not blocked\".",
+    "Finished early: 3 hogs on core 0 &asymp; 33% each; without taskset they spread across cores at ~100% each (parallel)."
    ],
    "assigned": [],
    "due": [
@@ -606,22 +616,40 @@ window.DASH = {
      "What do <code>pthread_create</code>, <code>pthread_join</code>, and <code>pthread_exit</code> do?",
      "In the \"several threads with arguments\" example, why is each thread passed <code>&amp;ids[i]</code> instead of <code>&amp;i</code>?"
     ],
-    "inclass": "Write a pthreads program from scratch: pass each thread its own arguments, join them, and collect results. This is the start of Homework 2.",
+    "inclass": "<b>Lab 05:</b> write and fix pthreads code: create and join threads, fix the <code>&amp;i</code> bug, finish a fork-join sum, and see what fork() does to threads. Part C is the Homework 2 pattern. <b>Bring your laptop.</b>",
     "review_only": false
    },
    "check": {
     "name": "Reading Check 07 (Fri 12/18)",
     "url": "https://canvas.latech.edu/courses/33873/assignments/340089",
-    "published": false,
+    "published": true,
     "due": "2026-12-18T14:05",
     "questions": 3,
     "opens": "2026-12-18T14:00",
     "minutes": 5
    },
+   "lab_page": {
+    "title": "Lab 05 (Fri 12/18): Pthreads from Scratch",
+    "url": "https://canvas.latech.edu/courses/33873/pages/lab-05-fri-12-slash-18-pthreads-from-scratch",
+    "published": false
+   },
+   "lab_assignment": {
+    "name": "Lab 05: Pthreads from Scratch",
+    "url": "https://canvas.latech.edu/courses/33873/assignments/342491",
+    "published": false,
+    "due": "2026-12-18T23:59"
+   },
    "activity": {
-    "name": "Pthreads from scratch (starts HW2)",
-    "handout": false,
-    "summary": "Pass each thread a struct, join, collect results."
+    "name": "Lab 05: Pthreads from Scratch",
+    "handout": true,
+    "summary": "Create/join threads, fix the &amp;i bug, finish a fork-join sum skeleton (HW2 pattern), see that fork() copies only the calling thread.",
+    "parts": [
+     "A: hello thread; remove pthread_join",
+     "B: &amp;i bug (repeats, missing 0, a 5)",
+     "C: sum_threads.c TODOs 1&ndash;3 (prints OK)",
+     "D: fork_threads.c (parent 4 threads, child 1)",
+     "Extra: shared_total race"
+    ]
    },
    "points": [
     "<b>ULT vs KLT:</b> ULT switches cheaply and runs anywhere, but a blocking syscall blocks the whole process and there is no true parallelism. KLT gives parallelism, but each switch is a mode switch.",
@@ -631,15 +659,45 @@ window.DASH = {
     "Fork-join pattern; parallel array sum.",
     "fork() in a multithreaded process copies only the calling thread; locks held by other threads stay locked."
    ],
+   "timeline": [
+    [
+     "2:00",
+     "Reading Check 07 (5 min)"
+    ],
+    [
+     "2:05",
+     "Lab 04 debrief and Homework 1 questions (due Mon 12/21)"
+    ],
+    [
+     "2:25",
+     "Lab 05: Pthreads from Scratch"
+    ],
+    [
+     "3:10",
+     "Wrap-up: HW1 due Mon 12/21, HW2 opens today (due Fri 1/8), have a good break"
+    ]
+   ],
    "notes": [
     "Moved from Wed 12/16.",
     "Homework 2 assigned.",
     "Last class before break.",
     "Remind: Homework 1 due Mon 12/21 at 11:59 PM.",
-    "Lab handout for today is not written yet."
+    "Lab 05 due 11:59 PM."
+   ],
+   "keys": [
+    "Lab 05 Q1: without join, usually only \"Hello from main!\" prints (19 of 20 runs in testing). Returning from main ends the whole process, so the thread may never run.",
+    "Q2: e.g. \"1 2 3 5 5\": repeats, no 0, a 5. Every thread gets the same pointer &amp;i; by the time a thread reads it the loop has moved on (i is 5 after the loop).",
+    "Q3: give each thread its own int: int ids[NUM_THREADS]; ids[i] = i; pass &amp;ids[i] (or malloc one int per thread).",
+    "Q4: TODO1 for (long long n = t-&gt;start; n &lt;= t-&gt;end; n++) t-&gt;sum += n;  TODO2 pthread_create(&amp;tid[i], NULL, partial_sum, &amp;task[i]);  TODO3 pthread_join(tid[i], NULL); total += task[i].sum;  Expected 5000000050000000.",
+    "Q5: each thread writes only its own task[i].sum, and main reads it only after pthread_join(tid[i]) returns, so nothing is shared while threads run.",
+    "Q6: parent 4 threads (main + 3), child 1: Linux fork() copies only the calling thread. A lock another thread held at fork time stays locked forever in the child.",
+    "Extra: shared_total is right with 1 thread but WRONG and different every run with 4 (e.g. 1.3e15 instead of 5.0e15): lost updates from load/add/store."
    ],
    "assigned": [
     "Homework 2"
+   ],
+   "due": [
+    "Lab 05: Pthreads from Scratch"
    ]
   },
   {
@@ -1481,6 +1539,13 @@ window.DASH = {
    "published": true,
    "due": "2026-12-14T23:59",
    "day": 6
+  },
+  {
+   "name": "Lab 05: Pthreads from Scratch",
+   "url": "https://canvas.latech.edu/courses/33873/assignments/342491",
+   "published": false,
+   "due": "2026-12-18T23:59",
+   "day": 8
   },
   {
    "name": "Homework 1",
