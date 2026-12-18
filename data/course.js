@@ -1,5 +1,5 @@
 window.DASH = {
- "built": "2026-12-18 13:25",
+ "built": "2026-12-18 13:29",
  "private": true,
  "course": {
   "name": "CSC 3453 001 — Operating Systems",
@@ -631,12 +631,12 @@ window.DASH = {
    "lab_page": {
     "title": "Lab 05 (Fri 12/18): Pthreads from Scratch",
     "url": "https://canvas.latech.edu/courses/33873/pages/lab-05-fri-12-slash-18-pthreads-from-scratch",
-    "published": false
+    "published": true
    },
    "lab_assignment": {
     "name": "Lab 05: Pthreads from Scratch",
     "url": "https://canvas.latech.edu/courses/33873/assignments/342491",
-    "published": false,
+    "published": true,
     "due": "2026-12-18T23:59"
    },
    "activity": {
@@ -1579,7 +1579,7 @@ window.DASH = {
   {
    "name": "Lab 05: Pthreads from Scratch",
    "url": "https://canvas.latech.edu/courses/33873/assignments/342491",
-   "published": false,
+   "published": true,
    "due": "2026-12-18T23:59",
    "day": 8
   },
