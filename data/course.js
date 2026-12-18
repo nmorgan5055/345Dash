@@ -1,5 +1,5 @@
 window.DASH = {
- "built": "2026-12-17 17:32",
+ "built": "2026-12-18 13:25",
  "private": true,
  "course": {
   "name": "CSC 3453 001 — Operating Systems",
@@ -657,7 +657,17 @@ window.DASH = {
     "<code>pthread_create</code>, <code>pthread_join</code>, <code>pthread_exit</code>; compile with <code>-pthread</code>.",
     "Why pass <code>&amp;ids[i]</code> and not <code>&amp;i</code>.",
     "Fork-join pattern; parallel array sum.",
-    "fork() in a multithreaded process copies only the calling thread; locks held by other threads stay locked."
+    "fork() in a multithreaded process copies only the calling thread; locks held by other threads stay locked.",
+    "<b>Homework 1</b> (due Mon 12/21, 3 of 33 submitted): fork 3 children that print PID, PPID, PID&sup2;; parent waits for all; then the process-struct simulation. Point back to Lab 03 three.c: the child must <code>return</code>/<code>break</code> or it keeps forking."
+   ],
+   "debrief": [
+    "Speedup is T<sub>1</sub> &divide; T<sub>N</sub> (should be &gt; 1). Two students divided the other way and got 0.57.",
+    "<code>user</code> &gt; <code>real</code> means CPU time from several cores added up: threads ran <i>at the same time</i>. A couple read it as \"shared one core\" or \"ran one after another.\"",
+    "taskset -c 0 with 4 threads is concurrent only, not \"both concurrent and parallel.\"",
+    "Threads do <b>not</b> share a stack or registers (one student said they do).",
+    "One 2-core laptop got 31 s for 1 thread vs 8 s for 2: noisy timing. Run each case twice.",
+    "Good question: \"Why did stride help more than doubling threads?\" The slowest thread sets the total; balanced work beats extra threads. More threads than cores can still help a little because smaller blocks balance better.",
+    "\"How does the C program work?\" Today's reading (pthreads) and Lab 05 answer that."
    ],
    "timeline": [
     [
@@ -683,6 +693,32 @@ window.DASH = {
     "Last class before break.",
     "Remind: Homework 1 due Mon 12/21 at 11:59 PM.",
     "Lab 05 due 11:59 PM."
+   ],
+   "practice": [
+    {
+     "q": "A program uses pure user-level threads. One thread calls <code>read()</code> on a slow disk. What happens to the other threads? What changes with kernel-level threads?",
+     "a": "With ULTs the kernel sees one single-threaded process, so the <b>whole process blocks</b> and no other thread runs. With KLTs only that thread blocks; the others keep running, even on other cores."
+    },
+    {
+     "q": "Why is switching between user-level threads cheaper than switching between kernel-level threads?",
+     "a": "ULT switches happen inside the process with <b>no mode switch</b> into the kernel; a KLT switch needs a trip into the kernel."
+    },
+    {
+     "q": "What is wrong with <code>for (i = 0; i &lt; 5; i++) pthread_create(&amp;t[i], NULL, f, &amp;i);</code>?",
+     "a": "Every thread gets the <b>same pointer</b> to <code>i</code>, which keeps changing; threads read whatever value it has when they run (repeats, missing 0, a 5). Fix: <code>ids[i] = i;</code> and pass <code>&amp;ids[i]</code>."
+    },
+    {
+     "q": "<code>main</code> creates 4 threads and then returns immediately without joining. What happens?",
+     "a": "Returning from main <b>ends the whole process</b>, killing threads that have not finished (they may never print). Call <code>pthread_join</code> on each first."
+    },
+    {
+     "q": "A process has 3 threads. One calls <code>fork()</code>. How many threads does the child start with? If the child then calls <code>exec()</code>, how many of the original threads remain?",
+     "a": "The child starts with <b>1</b> thread (a copy of the caller). After exec(), <b>none</b>: exec replaces the whole process image."
+    },
+    {
+     "q": "Sketch fork-join pseudocode to sum a 1,000-element array with 4 threads. Would this be worth it for a 10-element array?",
+     "a": "Split into 4 ranges of 250; create 4 threads each summing its range into its own slot; join all 4; add the 4 partial sums. For 10 elements, <b>no</b>: creating/joining threads costs more than the work."
+    }
    ],
    "keys": [
     "Lab 05 Q1: without join, usually only \"Hello from main!\" prints (19 of 20 runs in testing). Returning from main ends the whole process, so the thread may never run.",
